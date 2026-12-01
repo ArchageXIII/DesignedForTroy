@@ -286,3 +286,8 @@ Use the full [loading acceptance and delivery report](assets.md#acceptance-check
 for cold/warm/package cache states, startup requests/bytes and first usable screen
 timing. The offline runner validates local HTTP/CSP and lifecycle behavior; use
 an uploaded emulator game to prove TROY package-cache behavior.
+## Game information checks
+
+Run `node tools/troy.mjs information validate GAME_FOLDER` before upload.
+Play the result with each claimed input and check that the objective and
+instructions match. Inspect replacement and remix proposals before saving.

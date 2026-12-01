@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 
 export const root = new URL("../", import.meta.url);
 export const payloadFiles = [
+  "game/troy-game.json", "game-information-limits.json", "tools/game-information.mjs", "tests/game-information.test.mjs",
   ".gitattributes", ".gitignore", ".github/workflows/ci.yml", "AGENTS.md", "LICENSE",
   "NOTICE", "README.md", "UPDATING.md", "package.json", "provenance.json",
   "overview.md", "lifecycle.md", "storage.md", "capture.md", "assets.md",

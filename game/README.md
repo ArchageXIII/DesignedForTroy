@@ -21,26 +21,26 @@ Abbreviated extracted-kit layout (the full kit also includes MCP, tests, provena
 
 ```text
 troy-game-dev-kit-v1/
-├── game/
-│   ├── index.html
-│   ├── game.js
-│   ├── bonus-loader.js
-│   ├── bonus-content.js
-│   └── bonus-content.json
-├── tools/
-│   ├── troy-dev.mjs
-│   ├── troy-game-api-v1.js
-│   └── troy-mcp.mjs
-├── overview.md
-├── lifecycle.md
-├── storage.md
-├── capture.md
-├── assets.md
-├── engines.md
-├── offline-dev.md
-├── testing.md
-├── bundle-policy.json
-└── README.md
+â”œâ”€â”€ game/
+â”‚   â”œâ”€â”€ index.html
+â”‚   â”œâ”€â”€ game.js
+â”‚   â”œâ”€â”€ bonus-loader.js
+â”‚   â”œâ”€â”€ bonus-content.js
+â”‚   â””â”€â”€ bonus-content.json
+â”œâ”€â”€ tools/
+â”‚   â”œâ”€â”€ troy-dev.mjs
+â”‚   â”œâ”€â”€ troy-game-api-v1.js
+â”‚   â””â”€â”€ troy-mcp.mjs
+â”œâ”€â”€ overview.md
+â”œâ”€â”€ lifecycle.md
+â”œâ”€â”€ storage.md
+â”œâ”€â”€ capture.md
+â”œâ”€â”€ assets.md
+â”œâ”€â”€ engines.md
+â”œâ”€â”€ offline-dev.md
+â”œâ”€â”€ testing.md
+â”œâ”€â”€ bundle-policy.json
+â””â”€â”€ README.md
 ```
 
 From PowerShell:
@@ -63,9 +63,9 @@ rapid swipes, and switch fake players. To test the standalone fallback, open
 `file://` page cannot resolve the root-relative SDK URL.
 
 After the starter subscribes, the host shows
-`Lifecycle managed · retention protected`. Storage use without a subscriber
+`Lifecycle managed Â· retention protected`. Storage use without a subscriber
 shows legacy reload behavior. A rejected or two-second lifecycle handler
-changes the same iframe instance to `Lifecycle faulted · legacy reload`.
+changes the same iframe instance to `Lifecycle faulted Â· legacy reload`.
 
 Press **Request capture splash** to invoke the starter's registered
 representative in-play view. TROY uses the same hook for automatic screenshots
@@ -131,3 +131,28 @@ records when the initialized, interactive opening scene crosses a frame boundary
 It is not a SDK readiness API or a substitute for a compiled engine's own
 presentation proof. The strict runner serves game files with `no-store`, so a
 repeat local load does not measure TROY's HTTP or package-cache savings.
+
+## Player-facing game information
+
+Place `troy-game.json` beside the uploaded build's root `index.html`. TROY
+imports the file when a creator uploads a folder or ZIP. See the
+[starter manifest](troy-game.json) for a complete example.
+
+| Field | Requirement |
+| --- | --- |
+| `schemaVersion` | The number 1 |
+| `summary` | Plain text describing what players do, up to 300 characters |
+| `howToPlay` | Objective and instructions, up to 4,000 characters. Separate paragraphs with a blank line. |
+| `controls` | Include at least one of `touch`, `keyboard` or `mouse`. Each supplied description must be nonblank and at most 1,000 characters. Omit unsupported inputs. |
+
+Use UTF-8 JSON with exactly these fields and a maximum size of 16 KiB.
+Text limits count UTF-16 code units. Validate the actual upload folder using
+`node tools/troy.mjs information validate GAME_FOLDER`. Title, artwork, tags,
+ownership and orientation are managed on TROY.
+
+After import, the saved draft is authoritative. Replacement uploads offer
+candidate copy for explicit acceptance. Every remix and refinement generates
+fresh instructions automatically. If the creator has edited the copy, compare
+the proposal in Remix Edit and save the chosen text. Publishing snapshots the
+complete information for that version. Creators can edit the draft and publish
+new copy without uploading another bundle. Player progress uses the Game API.

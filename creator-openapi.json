@@ -626,6 +626,17 @@
                 "type": "null"
               }
             ]
+          },
+          "gameInformation": {
+            "description": "Version-bound player information when available.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GameInformation"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         }
       },
@@ -721,6 +732,17 @@
               {
                 "type": "integer",
                 "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "gameInformation": {
+            "description": "Version-bound player information when available.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GameInformation"
               },
               {
                 "type": "null"
@@ -1201,6 +1223,53 @@
                 "type": "null"
               }
             ]
+          }
+        }
+      },
+      "GameInformation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "summary",
+          "howToPlay",
+          "controls"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": 1
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "howToPlay": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "controls": {
+            "type": "object",
+            "additionalProperties": false,
+            "minProperties": 1,
+            "properties": {
+              "touch": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "keyboard": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "mouse": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              }
+            }
           }
         }
       }

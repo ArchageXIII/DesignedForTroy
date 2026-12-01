@@ -1,5 +1,9 @@
 # Keep a game remixable
 
+Every refinement regenerates the [game information](assets.md#player-facing-game-information)
+from the result. Confirm the objective, instructions and supported inputs
+still match the game, even when the creator only requests a visual change.
+
 **Required:** Every game developed for TROY must integrate the TROY Game API and implement working lifecycle handling: pause/resume, input cleanup, and gesture-gated audio. Games with meaningful progress or preferences must implement API storage. Capture integration is recommended. This applies to humans and agents, starters, engine adapters, new games, replacements, and remixes. Existing published games remain compatible until replacement.
 
 TROY can upload, publish, and play bundles that are too large for the remix

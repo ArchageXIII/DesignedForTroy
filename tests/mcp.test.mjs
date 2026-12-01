@@ -17,13 +17,15 @@ test("MCP initializes, preserves public tools/resources and reads actual bundled
     assert.match(response.result.content[0].text, /must integrate the TROY Game API/);
   }
   const resources = (await call("resources/list")).result.resources;
-  assert.equal(resources.length, 21);
-  assert.equal(resources.filter(r => r.uri.startsWith("troy://game-api/v1/")).length, 12);
+  assert.equal(resources.length, 22);
+  assert.equal(resources.filter(r => r.uri.startsWith("troy://game-api/v1/")).length, 13);
   for (const resource of resources) {
     const response = (await call("resources/read", { uri: resource.uri })).result.contents[0];
     assert.equal(response.uri, resource.uri);
     if (resource.uri.endsWith("/manifest")) {
       assert.deepEqual(JSON.parse(response.text), JSON.parse(await readFile(new URL("../manifest.json", import.meta.url))));
+    } else if (resource.uri.endsWith("/game-information")) {
+      assert.deepEqual(JSON.parse(response.text), JSON.parse(await readFile(new URL("../game/troy-game.json", import.meta.url))));
     } else assert.ok(response.text.startsWith("# "));
     assert.doesNotMatch(response.text, /developer_internal|internal_hosting|Use the optional TROY Game API/);
   }

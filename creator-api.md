@@ -137,3 +137,11 @@ to build a short 2D ad, with a developer or coding agent. Its guide covers
 to attach the Google release ZIP in the creator workspace. CLI ad attachment is
 not implemented yet; terminal authentication does not enable it. Attaching an ad
 starts no campaign and does not establish advertising-platform approval.
+## Validate a local game listing
+
+Run `node tools/troy.mjs information validate GAME_FOLDER --json` against the
+final upload folder. It checks the root manifest offline without signing in.
+See the [listing fields and publication workflow](assets.md#player-facing-game-information).
+On servers supporting listing information, `versions get SOURCE_ID VERSION_ID`
+returns the saved version copy in `gameInformation`. The corresponding
+`games get GAME_ID` field describes the published snapshot.

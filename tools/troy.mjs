@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 import { parseArgs } from "node:util";
 import { hostname } from "node:os";
+import { readGameInformation } from "./game-information.mjs";
 import { setTimeout as sleep } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
 import { ConfigStore, environment } from "./creator/config.mjs";
 import { CreatorClient, CreatorError } from "./creator/client.mjs";
 
 const usage = `TROY Creator CLI (Node 22+)
+  node tools/troy.mjs information validate GAME_FOLDER [--json]
   node tools/troy.mjs auth login [--label "My terminal"] [--wait 600]
   node tools/troy.mjs auth status | auth logout
   node tools/troy.mjs auth sessions list [--cursor CURSOR]
@@ -32,6 +34,10 @@ export async function run(argv, { output = value => console.log(value), progress
   } });
   const emit = data => output(values.json ? JSON.stringify({ apiVersion: "v1", data }) : typeof data === "string" ? data : JSON.stringify(data, null, 2));
   if (values.help || words.length === 0) { output(usage); return; }
+  if (words[0] === "information" && words[1] === "validate" && words.length === 3) {
+    emit(await readGameInformation(words[2]));
+    return;
+  }
   const env = environment({ emulator: values.emulator, apiUrl: values["api-url"] });
   const store = new ConfigStore(env);
   const command = words.slice(0, 2).join(" ");

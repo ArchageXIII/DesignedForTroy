@@ -23,6 +23,10 @@ browser downloads. Responsive layout and declared orientation keep play embedded
 
 ## Start playing
 
+Include [player instructions and supported controls](assets.md#player-facing-game-information)
+in the game's root `troy-game.json`. Validate the starter with
+`node tools/troy.mjs information validate game`.
+
 Use Node.js 22 or newer. Clone this repository or extract the checked-in
 [complete ZIP](dist/troy-game-dev-kit-v1.zip), then run from its root:
 
