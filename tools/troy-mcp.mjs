@@ -8,6 +8,7 @@ const root = new URL("../", import.meta.url);
 const protocolVersion = "2025-11-25";
 const supportedVersions = new Set([protocolVersion, "2025-03-26"]);
 const documents = {
+  "game-information": "game/troy-game.json",
   overview: "overview.md", lifecycle: "lifecycle.md", storage: "storage.md",
   capture: "capture.md", assets: "assets.md", loading: "assets.md",
   remixability: "remixability.md", engines: "engines.md", "offline-dev": "offline-dev.md",

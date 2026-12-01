@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "summary": "Try TROY's interactive starter by adding score, enabling sound and loading a bonus challenge.",
+  "howToPlay": "Select Add score to increase your total. Choose Load bonus content to reveal the challenge. Enable sound to hear the starter's audio.",
+  "controls": {
+    "touch": "Tap the buttons to add score and select options.",
+    "mouse": "Click the buttons to add score and select options.",
+    "keyboard": "Tab between buttons and press Enter or Space to activate them."
+  }
+}

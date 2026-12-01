@@ -278,3 +278,10 @@ Remix eligibility also requires at most **10,000,000 uncompressed bytes (10 MB)*
 and **500 accepted game files**, inclusive. All assets count, including media
 and binary files. Only editable extensions have the 1,000,000-byte per-file
 ceiling. See [remix eligibility](remixability.md).
+
+## Player-facing game information
+
+Ship a root `troy-game.json` with schemaVersion 1, a factual summary, howToPlay
+and at least one supported touch, keyboard or mouse control. Publish the saved
+version copy. Read the [contract and editing rules](game/README.md#player-facing-game-information)
+and run `node tools/troy.mjs information validate GAME_FOLDER` before upload.

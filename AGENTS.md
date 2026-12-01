@@ -1,5 +1,13 @@
 # DesignedForTroy agent instructions
 
+When maintaining this toolkit, keep the work on the currently checked-out
+branch. Create or switch branches, add a separate worktree or use a detached
+checkout only when the user explicitly asks.
+
+Ship a factual root `troy-game.json` for every game. Reassess its instructions
+and controls whenever you change gameplay, including during refinement.
+Run `node tools/troy.mjs information validate GAME_FOLDER` on the final bundle.
+
 Every game developed for TROY must integrate the TROY Game API and implement
 working lifecycle handling: pause/resume, input cleanup, and gesture-gated audio.
 Games with meaningful progress or preferences must implement API storage.

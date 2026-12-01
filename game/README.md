@@ -131,3 +131,28 @@ records when the initialized, interactive opening scene crosses a frame boundary
 It is not a SDK readiness API or a substitute for a compiled engine's own
 presentation proof. The strict runner serves game files with `no-store`, so a
 repeat local load does not measure TROY's HTTP or package-cache savings.
+
+## Player-facing game information
+
+Place `troy-game.json` beside the uploaded build's root `index.html`. TROY
+imports the file when a creator uploads a folder or ZIP. See the
+[starter manifest](troy-game.json) for a complete example.
+
+| Field | Requirement |
+| --- | --- |
+| `schemaVersion` | The number 1 |
+| `summary` | Plain text describing what players do, up to 300 characters |
+| `howToPlay` | Objective and instructions, up to 4,000 characters. Separate paragraphs with a blank line. |
+| `controls` | Include at least one of `touch`, `keyboard` or `mouse`. Each supplied description must be nonblank and at most 1,000 characters. Omit unsupported inputs. |
+
+Use UTF-8 JSON with exactly these fields and a maximum size of 16 KiB.
+Text limits count UTF-16 code units. Validate the actual upload folder using
+`node tools/troy.mjs information validate GAME_FOLDER`. Title, artwork, tags,
+ownership and orientation are managed on TROY.
+
+After import, the saved draft is authoritative. Replacement uploads offer
+candidate copy for explicit acceptance. Every remix and refinement generates
+fresh instructions automatically. If the creator has edited the copy, compare
+the proposal in Remix Edit and save the chosen text. Publishing snapshots the
+complete information for that version. Creators can edit the draft and publish
+new copy without uploading another bundle. Player progress uses the Game API.
