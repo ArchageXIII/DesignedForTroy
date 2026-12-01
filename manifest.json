@@ -90,8 +90,8 @@
     },
     {
       "path": "game/README.md",
-      "sizeBytes": 8286,
-      "sha256": "a32410c83038ebb05dc32994dd003a54541c9f904932fce0c088c09cf73fc639"
+      "sizeBytes": 7959,
+      "sha256": "f4963b1ae8ff986ba5e632141272d98aac5bb58b10306b379a6cf9be7e10b107"
     },
     {
       "path": "game/bonus-content.js",

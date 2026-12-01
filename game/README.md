@@ -21,26 +21,26 @@ Abbreviated extracted-kit layout (the full kit also includes MCP, tests, provena
 
 ```text
 troy-game-dev-kit-v1/
-â”œâ”€â”€ game/
-â”‚   â”œâ”€â”€ index.html
-â”‚   â”œâ”€â”€ game.js
-â”‚   â”œâ”€â”€ bonus-loader.js
-â”‚   â”œâ”€â”€ bonus-content.js
-â”‚   â””â”€â”€ bonus-content.json
-â”œâ”€â”€ tools/
-â”‚   â”œâ”€â”€ troy-dev.mjs
-â”‚   â”œâ”€â”€ troy-game-api-v1.js
-â”‚   â””â”€â”€ troy-mcp.mjs
-â”œâ”€â”€ overview.md
-â”œâ”€â”€ lifecycle.md
-â”œâ”€â”€ storage.md
-â”œâ”€â”€ capture.md
-â”œâ”€â”€ assets.md
-â”œâ”€â”€ engines.md
-â”œâ”€â”€ offline-dev.md
-â”œâ”€â”€ testing.md
-â”œâ”€â”€ bundle-policy.json
-â””â”€â”€ README.md
+├── game/
+│   ├── index.html
+│   ├── game.js
+│   ├── bonus-loader.js
+│   ├── bonus-content.js
+│   └── bonus-content.json
+├── tools/
+│   ├── troy-dev.mjs
+│   ├── troy-game-api-v1.js
+│   └── troy-mcp.mjs
+├── overview.md
+├── lifecycle.md
+├── storage.md
+├── capture.md
+├── assets.md
+├── engines.md
+├── offline-dev.md
+├── testing.md
+├── bundle-policy.json
+└── README.md
 ```
 
 From PowerShell:
@@ -63,9 +63,9 @@ rapid swipes, and switch fake players. To test the standalone fallback, open
 `file://` page cannot resolve the root-relative SDK URL.
 
 After the starter subscribes, the host shows
-`Lifecycle managed Â· retention protected`. Storage use without a subscriber
+`Lifecycle managed · retention protected`. Storage use without a subscriber
 shows legacy reload behavior. A rejected or two-second lifecycle handler
-changes the same iframe instance to `Lifecycle faulted Â· legacy reload`.
+changes the same iframe instance to `Lifecycle faulted · legacy reload`.
 
 Press **Request capture splash** to invoke the starter's registered
 representative in-play view. TROY uses the same hook for automatic screenshots
