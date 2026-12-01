@@ -1,5 +1,9 @@
 # Compatibility and updates
 
+Make toolkit, CLI, API reference and kit changes together on the checked-out
+branch. An additional branch, separate worktree or detached checkout requires
+an explicit user request.
+
 The public v1 guides are maintained in DesignedForTroy. The runtime SDK and upload
 policy remain supported TROY snapshots. No runtime operation reads a sibling
 checkout. [provenance.json](provenance.json) records the source revision and the

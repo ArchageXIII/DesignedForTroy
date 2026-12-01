@@ -30,8 +30,8 @@
     },
     {
       "path": "AGENTS.md",
-      "sizeBytes": 4081,
-      "sha256": "a1870ad81c109cbf5f4328269a29f9b0b922b9b5844a5752b5317dcda03333da"
+      "sizeBytes": 4278,
+      "sha256": "f9e21e2e7f82d7a3e6cd3d325ef40ad3697eab54dd63ac947423124310b004a1"
     },
     {
       "path": "LICENSE",
@@ -50,8 +50,8 @@
     },
     {
       "path": "UPDATING.md",
-      "sizeBytes": 3241,
-      "sha256": "23db3fed07f1e72336dd2888de57a7420c6fd69921a20cb837af8a313e50e482"
+      "sizeBytes": 3423,
+      "sha256": "a5fafdfb5b522c0c5d18e6cc94c25f5b71fcbefa89f6a3228e731ceb4fdd55e8"
     },
     {
       "path": "assets.md",
