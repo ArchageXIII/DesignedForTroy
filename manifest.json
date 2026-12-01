@@ -7,6 +7,11 @@
     "transport": "stdio",
     "command": "node tools/troy-mcp.mjs"
   },
+  "creatorApi": {
+    "version": "v1",
+    "command": "node tools/troy.mjs",
+    "contract": "creator-openapi.json"
+  },
   "files": [
     {
       "path": ".gitattributes",
@@ -40,8 +45,8 @@
     },
     {
       "path": "README.md",
-      "sizeBytes": 4794,
-      "sha256": "7efc18a6f01220a2da0e117741e09df85c43a88897c295508bdb9771e9ea67dc"
+      "sizeBytes": 5072,
+      "sha256": "0cf50e9b1fa8b84b40fb4e78e042b0f821781a82eaea3d397c2aa609d6c7ca8d"
     },
     {
       "path": "UPDATING.md",
@@ -62,6 +67,16 @@
       "path": "capture.md",
       "sizeBytes": 4457,
       "sha256": "83c0dba6b94974dc197c659fb2e466a5eae682bcb3a32278534202c5d132c2c3"
+    },
+    {
+      "path": "creator-api.md",
+      "sizeBytes": 6359,
+      "sha256": "da71e8c2fb49597df348b4aea13bfe9b6d986beef2c498e9ceecac8872ce440d"
+    },
+    {
+      "path": "creator-openapi.json",
+      "sizeBytes": 48865,
+      "sha256": "3a3a384f9f49623e55dc3118cc8e3ffea26ea2226dd054bc77d2b5b94bcfd1b0"
     },
     {
       "path": "engines.md",
@@ -130,8 +145,8 @@
     },
     {
       "path": "scripts/build-kit.mjs",
-      "sizeBytes": 4105,
-      "sha256": "58540af8658874a3eb84e796d2b2cb1fa3cfeb5358da1949cbe49d1bc87d2a16"
+      "sizeBytes": 4352,
+      "sha256": "f73f8b884649400355709028220ee0a6a10a9dbaebe1df34ed13c7e0d7bfb07f"
     },
     {
       "path": "scripts/test.mjs",
@@ -154,14 +169,19 @@
       "sha256": "646536de1a0864a782769e70f169ec85283acc53c621cc12b292be9c16aa7aa0"
     },
     {
+      "path": "tests/creator.test.mjs",
+      "sizeBytes": 10217,
+      "sha256": "39fedd8f6cc4155fb0695cc945c76e770ec64a84996c36c05b4d22e550487528"
+    },
+    {
       "path": "tests/integration-fixture.mjs",
       "sizeBytes": 7164,
       "sha256": "9942db34a8a43bd75a42ae76ab6f69627bb806dd000c416e92001fbf1e58bd67"
     },
     {
       "path": "tests/kit.test.mjs",
-      "sizeBytes": 9807,
-      "sha256": "2228cfd032f87105b33babbc8d085835649bb01bd650d23866340705ac70ea1a"
+      "sizeBytes": 10247,
+      "sha256": "ce5549a65383e493b3b470b34a80140e5dce6d50a103ead80b48f6a554b70214"
     },
     {
       "path": "tests/lifecycle-storage.test.mjs",
@@ -189,6 +209,16 @@
       "sha256": "3ed1c59da5c323394c8deb422292871deb690bd4dfe13fe43213cfbbbfb35bfe"
     },
     {
+      "path": "tools/creator/client.mjs",
+      "sizeBytes": 2410,
+      "sha256": "cca4547b8b78e4760d0f537a155fee19b9cb97d9a9b313ac2e030a2b6c3a0d09"
+    },
+    {
+      "path": "tools/creator/config.mjs",
+      "sizeBytes": 5770,
+      "sha256": "027b601b0d8e24d2152fa31129b4589ddeb0e68f21ef8ae2a4c299aaf00ebb3c"
+    },
+    {
       "path": "tools/troy-dev.mjs",
       "sizeBytes": 39244,
       "sha256": "a68f7ab022fa4c60daec265f0768d392890f254cd8aebb2901c3ccdfcaf21362"
@@ -202,6 +232,11 @@
       "path": "tools/troy-mcp.mjs",
       "sizeBytes": 5717,
       "sha256": "80117aad516646e0264c3ce9f50643c32098a69bbe996bd0a9054a595ac3afac"
+    },
+    {
+      "path": "tools/troy.mjs",
+      "sizeBytes": 7278,
+      "sha256": "cb77ca0114a5cdf89560947a3482d1a60be772cfa662337775f9d6315ddf7781"
     }
   ]
 }

@@ -1,0 +1,2073 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "TROY Creator API",
+    "version": "1.0.0",
+    "description": "Authentication and owner inspection contract. Lifecycle mutation extensions are in development. Creator credentials never belong in games."
+  },
+  "servers": [
+    {
+      "url": "https://playtroy.com/api/creator/v1"
+    }
+  ],
+  "security": [
+    {
+      "CreatorCredential": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "CreatorCredential": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "opaque"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "apiVersion",
+          "error"
+        ],
+        "properties": {
+          "apiVersion": {
+            "const": "v1"
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "retryable"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "retryable": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "Envelope": {
+        "type": "object",
+        "required": [
+          "apiVersion",
+          "data"
+        ],
+        "properties": {
+          "apiVersion": {
+            "const": "v1"
+          },
+          "data": {
+            "type": "object"
+          }
+        }
+      },
+      "DeviceStart": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        }
+      },
+      "DevicePoll": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "deviceCode"
+        ],
+        "properties": {
+          "deviceCode": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{43}$"
+          }
+        }
+      },
+      "Capabilities": {
+        "type": "object",
+        "required": [
+          "upload",
+          "self_publish",
+          "self_unpublish"
+        ],
+        "properties": {
+          "upload": {
+            "type": "boolean"
+          },
+          "self_publish": {
+            "type": "boolean"
+          },
+          "self_unpublish": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Identity": {
+        "type": "object",
+        "required": [
+          "uid",
+          "displayName",
+          "sessionId",
+          "capabilities",
+          "developerAccessUrl"
+        ],
+        "properties": {
+          "uid": {
+            "type": "string"
+          },
+          "displayName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sessionId": {
+            "type": "string"
+          },
+          "capabilities": {
+            "$ref": "#/components/schemas/Capabilities"
+          },
+          "developerAccessUrl": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      },
+      "Quota": {
+        "type": "object",
+        "required": [
+          "state",
+          "retainedBytes",
+          "reservedBytes",
+          "activeUploads",
+          "maxBytes",
+          "maxUploads"
+        ],
+        "properties": {
+          "state": {
+            "enum": [
+              "ready",
+              "not_initialized"
+            ]
+          },
+          "retainedBytes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reservedBytes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "activeUploads": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "maxBytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "maxUploads": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "Action": {
+        "type": "object",
+        "required": [
+          "available",
+          "blockingReasons"
+        ],
+        "properties": {
+          "available": {
+            "type": "boolean"
+          },
+          "blockingReasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Source": {
+        "type": "object",
+        "required": [
+          "sourceId",
+          "sourceType",
+          "gameId",
+          "title",
+          "creator",
+          "publicUrl",
+          "status",
+          "editableVersionId",
+          "publishedVersionId",
+          "entryFile",
+          "orientation",
+          "remixRequested",
+          "remixEligible",
+          "previewSource",
+          "fileCount",
+          "bytes",
+          "updatedAt",
+          "livePublication",
+          "availableActions"
+        ],
+        "properties": {
+          "sourceId": {
+            "type": "string"
+          },
+          "sourceType": {
+            "const": "draft"
+          },
+          "gameId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "creator": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "publicUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "editableVersionId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "publishedVersionId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "entryFile": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "orientation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "remixRequested": {
+            "type": "boolean"
+          },
+          "remixEligible": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "previewSource": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fileCount": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bytes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "updatedAt": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "livePublication": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "availableActions": {
+            "type": "object",
+            "required": [
+              "replace",
+              "metadata",
+              "artwork",
+              "submit",
+              "publish",
+              "unpublish",
+              "remove"
+            ],
+            "properties": {
+              "replace": {
+                "$ref": "#/components/schemas/Action"
+              },
+              "metadata": {
+                "$ref": "#/components/schemas/Action"
+              },
+              "artwork": {
+                "$ref": "#/components/schemas/Action"
+              },
+              "submit": {
+                "$ref": "#/components/schemas/Action"
+              },
+              "publish": {
+                "$ref": "#/components/schemas/Action"
+              },
+              "unpublish": {
+                "$ref": "#/components/schemas/Action"
+              },
+              "remove": {
+                "$ref": "#/components/schemas/Action"
+              }
+            }
+          }
+        }
+      },
+      "Capture": {
+        "type": "object",
+        "required": [
+          "status",
+          "completedAt",
+          "failedAt",
+          "recovery"
+        ],
+        "properties": {
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "completedAt": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "failedAt": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "recovery": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "Version": {
+        "type": "object",
+        "required": [
+          "versionId",
+          "sourceId",
+          "status",
+          "entryFile",
+          "orientation",
+          "fileCount",
+          "bytes",
+          "previewSource",
+          "uploadedAt",
+          "uploadSessionId",
+          "capture"
+        ],
+        "properties": {
+          "versionId": {
+            "type": "string"
+          },
+          "sourceId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "entryFile": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "orientation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fileCount": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bytes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "previewSource": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "uploadedAt": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "uploadSessionId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "capture": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Capture"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "Game": {
+        "type": "object",
+        "required": [
+          "gameId",
+          "sourceId",
+          "title",
+          "creator",
+          "publicUrl",
+          "status",
+          "versionId",
+          "orientation",
+          "updatedAt"
+        ],
+        "properties": {
+          "gameId": {
+            "type": "string"
+          },
+          "sourceId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "creator": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "publicUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "versionId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "orientation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "updatedAt": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "Upload": {
+        "type": "object",
+        "required": [
+          "sessionId",
+          "sourceId",
+          "versionId",
+          "kind",
+          "state",
+          "expiresAt",
+          "contentIdentity"
+        ],
+        "properties": {
+          "sessionId": {
+            "type": "string"
+          },
+          "sourceId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "versionId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expiresAt": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "contentIdentity": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "Publication": {
+        "type": "object",
+        "required": [
+          "requestId",
+          "sourceId",
+          "versionId",
+          "gameId",
+          "type",
+          "status",
+          "jobId",
+          "executionStatus",
+          "updatedAt"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string"
+          },
+          "sourceId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "versionId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "gameId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "jobId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "executionStatus": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "updatedAt": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "Session": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "createdAt",
+          "lastUsedAt",
+          "expiresAt",
+          "revoked"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "lastUsedAt": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "expiresAt": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "revoked": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Sessions": {
+        "type": "object",
+        "required": [
+          "items",
+          "cursor"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "$ref": "#/components/schemas/Session"
+            }
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "DeviceChallenge": {
+        "type": "object",
+        "required": [
+          "deviceCode",
+          "userCode",
+          "expiresIn",
+          "interval",
+          "verificationUri"
+        ],
+        "properties": {
+          "deviceCode": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{43}$",
+            "description": "Private terminal credential. Never log or include in browser URLs."
+          },
+          "userCode": {
+            "type": "string",
+            "pattern": "^[A-F0-9]{16}$"
+          },
+          "expiresIn": {
+            "const": 600
+          },
+          "interval": {
+            "const": 5
+          },
+          "verificationUri": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      },
+      "DeviceResult": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "state",
+              "interval"
+            ],
+            "properties": {
+              "state": {
+                "enum": [
+                  "pending",
+                  "slow_down"
+                ]
+              },
+              "interval": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "state"
+            ],
+            "properties": {
+              "state": {
+                "const": "denied"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "state",
+              "token",
+              "uid",
+              "sessionId",
+              "expiresAt"
+            ],
+            "properties": {
+              "state": {
+                "const": "authorized"
+              },
+              "token": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{43}$",
+                "description": "Opaque bearer credential. Store privately; never print."
+              },
+              "uid": {
+                "type": "string"
+              },
+              "sessionId": {
+                "type": "string"
+              },
+              "expiresAt": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        ]
+      },
+      "Revoked": {
+        "type": "object",
+        "required": [
+          "revoked"
+        ],
+        "properties": {
+          "revoked": {
+            "const": true
+          }
+        }
+      },
+      "SourcePage": {
+        "type": "object",
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            }
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "VersionPage": {
+        "type": "object",
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "$ref": "#/components/schemas/Version"
+            }
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "GamePage": {
+        "type": "object",
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "$ref": "#/components/schemas/Game"
+            }
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "UploadPage": {
+        "type": "object",
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "$ref": "#/components/schemas/Upload"
+            }
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "PublicationPage": {
+        "type": "object",
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "$ref": "#/components/schemas/Publication"
+            }
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/me": {
+      "get": {
+        "operationId": "identity",
+        "summary": "identity",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Versioned public response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "apiVersion",
+                    "data"
+                  ],
+                  "properties": {
+                    "apiVersion": {
+                      "const": "v1"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Identity"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Safe API error (400/401/403/404/409/429/503/504)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/quota": {
+      "get": {
+        "operationId": "quota",
+        "summary": "quota",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Versioned public response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "apiVersion",
+                    "data"
+                  ],
+                  "properties": {
+                    "apiVersion": {
+                      "const": "v1"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Quota"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Safe API error (400/401/403/404/409/429/503/504)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sources": {
+      "get": {
+        "operationId": "listSources",
+        "summary": "listSources",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 1024
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 25
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Versioned public response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "apiVersion",
+                    "data"
+                  ],
+                  "properties": {
+                    "apiVersion": {
+                      "const": "v1"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/SourcePage"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Safe API error (400/401/403/404/409/429/503/504)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sources/{sourceId}": {
+      "get": {
+        "operationId": "getSource",
+        "summary": "getSource",
+        "parameters": [
+          {
+            "name": "sourceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,199}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Versioned public response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "apiVersion",
+                    "data"
+                  ],
+                  "properties": {
+                    "apiVersion": {
+                      "const": "v1"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Source"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Safe API error (400/401/403/404/409/429/503/504)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sources/{sourceId}/versions": {
+      "get": {
+        "operationId": "listVersions",
+        "summary": "listVersions",
+        "parameters": [
+          {
+            "name": "sourceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,199}$"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 1024
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 25
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Versioned public response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "apiVersion",
+                    "data"
+                  ],
+                  "properties": {
+                    "apiVersion": {
+                      "const": "v1"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/VersionPage"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Safe API error (400/401/403/404/409/429/503/504)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sources/{sourceId}/versions/{versionId}": {
+      "get": {
+        "operationId": "getVersion",
+        "summary": "getVersion",
+        "parameters": [
+          {
+            "name": "sourceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,199}$"
+            }
+          },
+          {
+            "name": "versionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,199}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Versioned public response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "apiVersion",
+                    "data"
+                  ],
+                  "properties": {
+                    "apiVersion": {
+                      "const": "v1"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Version"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Safe API error (400/401/403/404/409/429/503/504)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/games": {
+      "get": {
+        "operationId": "listGames",
+        "summary": "listGames",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 1024
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 25
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Versioned public response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "apiVersion",
+                    "data"
+                  ],
+                  "properties": {
+                    "apiVersion": {
+                      "const": "v1"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/GamePage"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Safe API error (400/401/403/404/409/429/503/504)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/games/{gameId}": {
+      "get": {
+        "operationId": "getGame",
+        "summary": "getGame",
+        "parameters": [
+          {
+            "name": "gameId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,199}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Versioned public response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "apiVersion",
+                    "data"
+                  ],
+                  "properties": {
+                    "apiVersion": {
+                      "const": "v1"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Game"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Safe API error (400/401/403/404/409/429/503/504)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/uploads": {
+      "get": {
+        "operationId": "listUploads",
+        "summary": "listUploads",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 1024
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 25
+            }
+          },
+          {
+            "name": "sourceId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Versioned public response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "apiVersion",
+                    "data"
+                  ],
+                  "properties": {
+                    "apiVersion": {
+                      "const": "v1"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/UploadPage"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Safe API error (400/401/403/404/409/429/503/504)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/uploads/{sessionId}": {
+      "get": {
+        "operationId": "getUpload",
+        "summary": "getUpload",
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,199}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Versioned public response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "apiVersion",
+                    "data"
+                  ],
+                  "properties": {
+                    "apiVersion": {
+                      "const": "v1"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Upload"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Safe API error (400/401/403/404/409/429/503/504)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/publications": {
+      "get": {
+        "operationId": "listPublications",
+        "summary": "listPublications",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 1024
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 25
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Versioned public response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "apiVersion",
+                    "data"
+                  ],
+                  "properties": {
+                    "apiVersion": {
+                      "const": "v1"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/PublicationPage"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Safe API error (400/401/403/404/409/429/503/504)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/publications/{requestId}": {
+      "get": {
+        "operationId": "getPublication",
+        "summary": "getPublication",
+        "parameters": [
+          {
+            "name": "requestId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,199}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Versioned public response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "apiVersion",
+                    "data"
+                  ],
+                  "properties": {
+                    "apiVersion": {
+                      "const": "v1"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Publication"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Safe API error (400/401/403/404/409/429/503/504)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/sessions": {
+      "get": {
+        "operationId": "listSessions",
+        "summary": "listSessions",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 1024
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Versioned public response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "apiVersion",
+                    "data"
+                  ],
+                  "properties": {
+                    "apiVersion": {
+                      "const": "v1"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Sessions"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Safe API error (400/401/403/404/409/429/503/504)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/sessions/{sessionId}": {
+      "delete": {
+        "operationId": "revokeSession",
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Versioned public response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "apiVersion",
+                    "data"
+                  ],
+                  "properties": {
+                    "apiVersion": {
+                      "const": "v1"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Revoked"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Safe API error (400/401/403/404/409/429/503/504)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/device/start": {
+      "post": {
+        "operationId": "deviceDeviceStart",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeviceStart"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Versioned public response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "apiVersion",
+                    "data"
+                  ],
+                  "properties": {
+                    "apiVersion": {
+                      "const": "v1"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/DeviceChallenge"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Safe API error (400/401/403/404/409/429/503/504)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/device/poll": {
+      "post": {
+        "operationId": "deviceDevicePoll",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DevicePoll"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Versioned public response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "apiVersion",
+                    "data"
+                  ],
+                  "properties": {
+                    "apiVersion": {
+                      "const": "v1"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/DeviceResult"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Safe API error (400/401/403/404/409/429/503/504)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
