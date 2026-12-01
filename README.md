@@ -4,6 +4,10 @@ The public, self-contained developer toolkit for games made by people and coding
 agents for TROY. These guides are canonical here; the SDK and upload policy are
 pinned snapshots of the supported TROY v1 runtime.
 
+**Pick your next creation:** [Build a game](#start-playing) ·
+[Connect an agent or CLI](creator-api.md) ·
+[Make a playable ad](https://github.com/ArchageXIII/PlayableAds#attach-to-troy)
+
 **Every game developed for TROY must integrate the TROY Game API and implement
 working lifecycle handling: pause/resume, input cleanup, and gesture-gated audio.**
 Games with meaningful progress or preferences **must implement API storage**.
@@ -54,6 +58,7 @@ standalone fallback. Opening `index.html` with `file://` is unsupported.
 | [Engines](engines.md) | Maintained wrappers for compiled HTML5 engines |
 | [Offline development](offline-dev.md) | Local harness and proof limits |
 | [Testing](testing.md) | Local, upload and real-device acceptance |
+| [Creator API and CLI](creator-api.md) | Terminal authentication and owner inspection |
 | [Updates](UPDATING.md) | Provenance, snapshots and reproducible releases |
 | [Agent instructions](AGENTS.md) | Implementation and delivery requirements |
 

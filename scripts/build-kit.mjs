@@ -15,6 +15,8 @@ export const payloadFiles = [
   "tests/mcp.test.mjs", "tests/kit.test.mjs",
   "tests/lifecycle-storage.test.mjs", "tests/integration-fixture.mjs",
   "tests/containment.test.mjs",
+  "creator-api.md", "creator-openapi.json", "tools/troy.mjs",
+  "tools/creator/config.mjs", "tools/creator/client.mjs", "tests/creator.test.mjs",
 ].sort();
 export const sha256 = data => createHash("sha256").update(data).digest("hex");
 export function crc32(data) {
@@ -54,6 +56,7 @@ export async function build() {
   const manifest = Buffer.from(JSON.stringify({
     apiVersion: "v1", protocolVersion: 1, quotaBytes: 65536, minimumNodeVersion: 22,
     mcp: { transport: "stdio", command: "node tools/troy-mcp.mjs" },
+    creatorApi: { version: "v1", command: "node tools/troy.mjs", contract: "creator-openapi.json" },
     files: entries.map(([path, bytes]) => ({ path, sizeBytes: bytes.length, sha256: sha256(bytes) })),
   }, null, 2) + "\n");
   const archive = zip([...entries, ["manifest.json", manifest]].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0));

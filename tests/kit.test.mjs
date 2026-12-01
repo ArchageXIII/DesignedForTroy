@@ -95,6 +95,12 @@ test("archive paths/CRC/completeness and extracted kit run with spaces and no si
   assert.deepEqual(found.sort(), [...payloadFiles, "manifest.json"].sort());
   assert.equal(archive.readUInt32LE(offset), 0x02014b50);
   const cwd = join(folder, "troy-game-dev-kit-v1");
+  const creatorHelp = await new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, ["tools/troy.mjs", "--help"], { cwd, stdio: ["ignore", "pipe", "pipe"] });
+    let text = ""; child.stdout.on("data", chunk => text += chunk);
+    child.on("error", reject); child.on("exit", code => code === 0 ? resolve(text) : reject(new Error(`Extracted CLI exited ${code}`)));
+  });
+  assert.match(creatorHelp, /TROY Creator CLI/);
   for (const strict of [false, true]) {
     const url = await start(cwd, strict, context);
     await assertEmbeddedContract(url, strict);
