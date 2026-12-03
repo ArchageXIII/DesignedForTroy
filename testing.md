@@ -49,8 +49,16 @@ Run these from `http://127.0.0.1:4173/__troy/`:
 15. **Device targets.** Use Preview device and orientation to try both phone and
     tablet orientations and the resizable desktop stage. Change the score, resize
     the stage and confirm the same session retains its score. Play through menus,
-    gameplay and restart using each claimed input. Test touch-only controls on
-    a physical phone or tablet.
+    gameplay and restart using each claimed input. For landscape phones, try both
+    **Phone · Landscape** and **Phone · Short landscape (740 × 260)**. Record the
+    actual iframe dimensions. On the menu, during play and after rotation,
+    use **Check visible game bounds**. Resolve clipped required elements. Verify
+    all four edges of the rendered scene and HUD, then steer and fire together
+    by touch. Check again with browser bars visible on a physical phone. Record
+    device, browser and physical result separately from a harness pass.
+    The bounds check measures canvas, buttons and elements marked `data-troy-fit`
+    against the iframe and clipping ancestors. In-canvas crops, overlays, safe
+    areas and touch reachability also need visual and interaction checks.
 16. **Abandoned frame:** choose **Discard pending frame**, send another active
     event, and confirm exactly one animation loop resumes instead of freezing
     or running at double speed.

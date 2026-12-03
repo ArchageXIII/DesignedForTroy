@@ -122,7 +122,7 @@ async function assertEmbeddedContract(url, strict) {
     if (path.endsWith("/__troy/") || path.endsWith("/containment/")) {
       const html = await response.text();
       if (path === "/__troy/") {
-        for (const preset of ["portrait", "landscape", "tablet-portrait", "tablet-landscape", "desktop"])
+        for (const preset of ["portrait", "landscape", "landscape-short", "tablet-portrait", "tablet-landscape", "desktop"])
           assert.ok(html.includes(`option value="${preset}"`));
         assert.match(html, /Declared devices: phone, tablet, desktop/);
       }

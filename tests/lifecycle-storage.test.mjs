@@ -12,12 +12,30 @@ test("switching device presets retains the embedded game and its running session
   const selector = run.hostDocument.querySelector("#preview-orientation");
   const frame = run.hostDocument.querySelector("#game");
   const original = frame.contentWindow;
-  for (const preset of ["tablet-portrait", "tablet-landscape", "desktop", "portrait", "landscape"]) {
+  for (const preset of ["tablet-portrait", "tablet-landscape", "desktop", "portrait", "landscape", "landscape-short"]) {
     selector.value = preset;
     selector.onchange();
     assert.equal(run.hostDocument.body.dataset.viewport, preset);
     assert.equal(frame.contentWindow, original);
   }
+});
+
+test("landscape bounds check detects a canvas cut off by its screen even when the document fits", async () => {
+  const run = await fixture();
+  const doc = run.gameDocument;
+  let canvasHeight = 304;
+  const box = height => ({ left: 142, top: 44, right: 598, bottom: 44 + height, width: 456, height });
+  const screen = { getBoundingClientRect: () => box(172) };
+  const canvas = { getAttribute: () => "Game screen", parentElement: screen, getBoundingClientRect: () => box(canvasHeight) };
+  doc.documentElement = { clientWidth: 740, clientHeight: 260 };
+  doc.defaultView = { getComputedStyle: () => ({ overflowX: "hidden", overflowY: "hidden", visibility: "visible" }) };
+  doc.querySelectorAll = () => [canvas];
+  const result = run.hostDocument.querySelector("#bounds-result");
+  await run.click("check-bounds");
+  assert.match(result.textContent, /740 × 260 · Review clipping: Game screen \(132 px\)/);
+  canvasHeight = 172;
+  await run.click("check-bounds");
+  assert.match(result.textContent, /1 element bounds fit/);
 });
 
 test("pointer release/cancellation preserves held keys; key release preserves other pointers; inactive clears all", async () => {

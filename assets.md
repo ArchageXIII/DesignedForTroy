@@ -93,6 +93,13 @@ local static server. Do not work around it with encoded network requests.
 ## Embedded-play contract
 
 Games must stay in the supplied viewport and keep TROY navigation available.
+Fit the complete playfield, HUD and required controls inside the available
+iframe, including short landscape layouts with the browser bars visible.
+For a fixed-resolution canvas, give its display area definite dimensions and
+contain the original aspect ratio. A canvas with `object-fit: contain` can
+still get clipped if its own CSS box exceeds a grid track or another ancestor.
+Mark custom touch pads or other essential DOM elements with `data-troy-fit` to
+include them in the local harness bounds check.
 Use responsive layout and declare the game's Best played orientation at upload;
 do not request browser fullscreen on the game or an ancestor document. Do not
 change iframe permissions or invoke parent capabilities to bypass restrictions.
