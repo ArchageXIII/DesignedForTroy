@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdtemp, mkdir, writeFile, rm, readFile, readdir } from "node:fs/promises";
 import path from "node:path";
+import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { inspectBundle } from "../tools/creator/bundle.mjs";
 import { transferFile } from "../tools/creator/transfer.mjs";
@@ -70,7 +71,7 @@ test("resumed multi-chunk transfers follow the confirmed byte range without forw
   const payload = new Blob([new Uint8Array(chunk + 16)]);
   let requests = 0;
   t.mock.method(globalThis, "fetch", async (_url, options) => {
-    assert.equal(options.redirect, "error");
+    assert.equal(options.redirect, "manual");
     assert.equal(new Headers(options.headers).has("Authorization"), false);
     const range = options.headers["Content-Range"];
     switch (++requests) {
@@ -89,4 +90,35 @@ test("resumed multi-chunk transfers follow the confirmed byte range without forw
   });
   await transferFile("https://storage.googleapis.com/upload/storage/v1/b/test/o?name=upload-inbox/owner/session/grant&upload_id=test", payload, { name: "production" });
   assert.equal(requests, 3);
+});
+
+test("production transfers read HTTP 308 progress and never follow Location", async t => {
+  const grant = "https://storage.googleapis.com/upload/storage/v1/b/test/o?name=upload-inbox/owner/session/grant&upload_id=test";
+  let status = 308;
+  const requests = [];
+  const server = createServer(async (req, res) => {
+    const chunks = [];
+    for await (const chunk of req) chunks.push(chunk);
+    requests.push([req.url, req.headers["content-range"], Buffer.concat(chunks).toString()]);
+    if (req.url !== "/session") { res.writeHead(400).end(); return; }
+    if (req.headers["content-range"] === "bytes */4") {
+      res.writeHead(status, { Location: "/elsewhere" }).end();
+    } else {
+      res.writeHead(200).end();
+    }
+  });
+  await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  const transport = globalThis.fetch;
+  t.mock.method(globalThis, "fetch", (url, options) => {
+    assert.equal(url.href, grant);
+    return transport("http://127.0.0.1:" + server.address().port + "/session", options);
+  });
+  const send = () => transferFile(grant, new Blob(["game"]), { name: "production" });
+  await send();
+  assert.deepEqual(requests, [["/session", "bytes */4", ""], ["/session", "bytes 0-3/4", "game"]]);
+  requests.length = 0;
+  status = 307;
+  await assert.rejects(send(), /could not confirm transfer/);
+  assert.deepEqual(requests, [["/session", "bytes */4", ""]]);
 });

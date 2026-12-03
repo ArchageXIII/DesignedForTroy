@@ -20,7 +20,8 @@ export async function transferFile(uri, file, environment, onProgress = () => {}
       ...(!checking ? { "X-Goog-Upload-Offset": String(offset) } : {}) } :
       { "Content-Range": checking ? `bytes */${file.size}` : `bytes ${offset}-${end - 1}/${file.size}` };
     let response;
-    try { response = await fetch(url, { method: local ? "POST" : "PUT", redirect: "error", headers,
+    // GCS uses 308 for resumable progress. Read Range and always reuse the original grant URL.
+    try { response = await fetch(url, { method: local ? "POST" : "PUT", redirect: local ? "error" : "manual", headers,
       body: checking ? Buffer.alloc(0) : file.slice(offset, end), signal: AbortSignal.timeout(90000) }); }
     catch { throw new Error("File transfer interrupted. Resume the saved upload."); }
     await response.body?.cancel();

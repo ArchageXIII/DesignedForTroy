@@ -180,8 +180,8 @@
     },
     {
       "path": "tests/creator-upload.test.mjs",
-      "sizeBytes": 5331,
-      "sha256": "c6dfe3c83f16ed8babe7d6dd8ced064bc43c756fdc59a5331f87b3cd91400182"
+      "sizeBytes": 6840,
+      "sha256": "348872cb772730ed5fd6351128f61e56bc4317f303fbd0f96b4f50276818de68"
     },
     {
       "path": "tests/creator.test.mjs",
@@ -260,8 +260,8 @@
     },
     {
       "path": "tools/creator/transfer.mjs",
-      "sizeBytes": 3024,
-      "sha256": "caadff42fb6be2757a5998250111a2d8b4261013f7354754efa87a2f4f721981"
+      "sizeBytes": 3139,
+      "sha256": "4c885e493c4fc9099c4976477047a0aa6b667f7c4049db3c14631134cba416fb"
     },
     {
       "path": "tools/creator/uploads.mjs",
