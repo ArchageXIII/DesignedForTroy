@@ -23,7 +23,8 @@ browser downloads. Responsive layout and declared orientation keep play embedded
 
 ## Start playing
 
-Include [player instructions and supported controls](assets.md#player-facing-game-information)
+Declare the phone, tablet and desktop targets you tested. Include
+[player instructions and supported controls](assets.md#player-facing-game-information)
 in the game's root `troy-game.json`. Validate the starter with
 `node tools/troy.mjs information validate game`.
 
@@ -62,7 +63,7 @@ standalone fallback. Opening `index.html` with `file://` is unsupported.
 | [Engines](engines.md) | Maintained wrappers for compiled HTML5 engines |
 | [Offline development](offline-dev.md) | Local harness and proof limits |
 | [Testing](testing.md) | Local, upload and real-device acceptance |
-| [Creator API and CLI](creator-api.md) | Terminal authentication and owner inspection |
+| [Creator API and CLI](creator-api.md) | Manage profiles, game uploads, releases, playable ads and remixes from a terminal |
 | [Updates](UPDATING.md) | Provenance, snapshots and reproducible releases |
 | [Agent instructions](AGENTS.md) | Implementation and delivery requirements |
 

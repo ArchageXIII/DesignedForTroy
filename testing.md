@@ -46,9 +46,19 @@ Run these from `http://127.0.0.1:4173/__troy/`:
 14. **Strict upload:** restart with `--strict-upload`; confirm unsupported files
     return 404, startup-critical modules use production MIME types, and normal
     boot has no CSP violations.
-15. **Orientation:** switch Preview orientation between Portrait and Landscape;
-    confirm the same iframe responds without a reload and remains usable in the
-    game's declared Best played orientation.
+15. **Device targets.** Use Preview device and orientation to try both phone and
+    tablet orientations and the resizable desktop stage. Change the score, resize
+    the stage and confirm the same session retains its score. Play through menus,
+    gameplay and restart using each claimed input. For landscape phones, try both
+    **Phone · Landscape** and **Phone · Short landscape (740 × 260)**. Record the
+    actual iframe dimensions. On the menu, during play and after rotation,
+    use **Check visible game bounds**. Resolve clipped required elements. Verify
+    all four edges of the rendered scene and HUD, then steer and fire together
+    by touch. Check again with browser bars visible on a physical phone. Record
+    device, browser and physical result separately from a harness pass.
+    The bounds check measures canvas, buttons and elements marked `data-troy-fit`
+    against the iframe and clipping ancestors. In-canvas crops, overlays, safe
+    areas and touch reachability also need visual and interaction checks.
 16. **Abandoned frame:** choose **Discard pending frame**, send another active
     event, and confirm exactly one animation loop resumes instead of freezing
     or running at double speed.

@@ -1,44 +1,29 @@
 # TROY Game API v1 reference
 
-**Required:** Every game developed for TROY must integrate the TROY Game API and implement working lifecycle handling: pause/resume, input cleanup, and gesture-gated audio. Games with meaningful progress or preferences must implement API storage. Capture integration is recommended. This applies to humans and agents, starters, engine adapters, new games, replacements, and remixes. Existing published games remain compatible until replacement.
+Declare tested devices in `troy-game.json` and check their [inputs and viewport](testing.md).
 
-The Game API gives uploaded and remixed games lifecycle signals and one
-persistent JSON snapshot. Lifecycle subscription is required for new games and
-replacement versions; existing published versions remain compatible until
-they are replaced. Import the versioned ES module:
+New games, replacements and remixes must integrate the TROY Game API, pause and
+resume, clear input and gate audio on a gesture. Persist meaningful progress
+and preferences with API storage. Splash capture is recommended. Existing
+published versions remain compatible until replacement.
 
 ```js
-import troy, {
-  troy as namedTroy,
-  ready,
-  TroyApiError,
-} from "/shared/troy-game-api-v1.js";
+import troy, { troy as namedTroy, ready, TroyApiError } from "/shared/troy-game-api-v1.js";
 ```
 
-TROY binds the host bridge for uploaded live games and draft/remix previews by
-default. Importing the module connects the game; a working lifecycle subscription is also required. On a TROY URL,
-`?labs=true` exposes a host-only API Debug HUD for testing; it does not change
-whether the API is available.
+Live games and draft/remix previews connect on import. Subscribe to lifecycle
+events. The default and named `troy` exports share a frozen object with
+`troy.ready === ready`. Add `?labs=true` to the host URL for its API Debug HUD.
 
-The default export and named `troy` export are the same frozen API object.
-`ready` is also available as `troy.ready`.
-
-For maximum uploaded-game compatibility, use relative paths for game-owned
-assets and vendor third-party browser libraries. Same-origin `fetch()` and XHR
-can load supported bundled files, while external connections remain blocked.
-See the [bundle and asset contract](assets.md) for the exact file allowlist,
-MIME mapping, size guidance, and CSP.
-
-For a game to remain remixable, each editable HTML, CSS, JavaScript, JSON, and
-SVG file must be 1,000,000 bytes or smaller. The recommended working target is
-750,000 bytes per file. See [remixable file-size limits](remixability.md).
+Use relative asset paths and vendor libraries. Same-origin fetch and XHR can
+load [supported files](assets.md). External connections are blocked. Keep
+editable files under the [remix limits](remixability.md).
 
 ## Complete contract
 
-Games must follow the [embedded-play contract](assets.md#embedded-play-contract):
-stay in the supplied viewport, preserve TROY navigation, and do not request
-fullscreen or bypass host permissions. Browser capability denial must not stop
-startup or gameplay. These requirements do not add or change SDK methods.
+Follow the [embedded-play contract](assets.md#embedded-play-contract). Keep
+TROY navigation visible, stay within the viewport and handle denied browser
+capabilities during startup and play.
 
 ```ts
 type JsonValue =
