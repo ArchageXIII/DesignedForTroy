@@ -10,6 +10,31 @@ Declare tested device targets. Verify touch-only play on phone and tablet and
 the documented keyboard or mouse path in the bounded desktop player.
 Run `node tools/troy.mjs information validate GAME_FOLDER` on the final bundle.
 
+For Creator uploads, inspect the final folder or ZIP, preserve its original
+credits, and keep the transfer journal outside the bundle. Reuse that journal
+after a restart. Open the returned version with `previews open` and inspect its
+playable entry and splash. Inspect capture recovery with `captures status`.
+For an artwork edit, read `artwork status` and save the revision and edit ID.
+Reuse both to resume the same image transfer or recover a lost edit response.
+Keep the short-lived URLs out of public listings.
+A replacement uses the existing source ID and a fresh
+journal. Compare the imported and saved listing on the returned version.
+See the [Creator CLI examples](creator-api.md#upload-or-replace-a-bundle).
+For publication, save a request ID for each intended release and inspect its
+status until the selected version is live. Replacements retain the game ID
+and URL. Follow the [release example](creator-api.md#publish-a-release).
+
+For remix work, inspect the published version with `remix-sources get` and
+recover the owner’s workspace with `planner-sessions`, `remix-jobs` and `remixes`.
+Use the current run and revision for planner steps. Keep a stable turn ID when
+retrying text and use the server transport for voice. Keep a stable build ID
+for interrupted starts and retries. Poll the accepted job until it returns the
+generated project and version IDs.
+Compare the generated and saved listing before changing the working version.
+Use the project’s current version and a stable edit ID for save, activate and prepare.
+Read the version’s listing revision for instructions and targets, and its details
+revision for credits, consent and discovery tags.
+
 Every game developed for TROY must integrate the TROY Game API and implement
 working lifecycle handling: pause/resume, input cleanup, and gesture-gated audio.
 Games with meaningful progress or preferences must implement API storage.

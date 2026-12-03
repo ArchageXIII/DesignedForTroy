@@ -30,8 +30,8 @@
     },
     {
       "path": "AGENTS.md",
-      "sizeBytes": 4425,
-      "sha256": "9b034f648a9d21b688c02dad2e98fc4c3c3c61eea3baef304582c687537f9d5f"
+      "sizeBytes": 6100,
+      "sha256": "28e33b85322c737788c4e515e83533a97e2b4a4b06ed998b3755b570c5718808"
     },
     {
       "path": "LICENSE",
@@ -45,8 +45,8 @@
     },
     {
       "path": "README.md",
-      "sizeBytes": 5338,
-      "sha256": "6f35f16741878316cdb5f9478a048c9cc70e9fad13beb344053e9a1fbae230c2"
+      "sizeBytes": 5375,
+      "sha256": "d5802f1147996c859a501cab2b6ac77f18f386d4de07135c4d3afedcda081c69"
     },
     {
       "path": "UPDATING.md",
@@ -70,13 +70,13 @@
     },
     {
       "path": "creator-api.md",
-      "sizeBytes": 8204,
-      "sha256": "514ab2d57b753850d6a19827914ff65eb8c43250ab246eb821f9661cc8509dbc"
+      "sizeBytes": 26506,
+      "sha256": "85522d777a8c33e51be3bf09f40292b9fd65434482bfc7421ecbc4334828bfda"
     },
     {
       "path": "creator-openapi.json",
-      "sizeBytes": 57111,
-      "sha256": "4d5d7d41f546dbb50aa72088ec9034278e8834374f6c4466f813388689722272"
+      "sizeBytes": 314325,
+      "sha256": "cb2a12d79cd9e261d63fc0868848de684d02fe5cdc6e43b5e4dfeb8db0ddf035"
     },
     {
       "path": "engines.md",
@@ -155,8 +155,8 @@
     },
     {
       "path": "scripts/build-kit.mjs",
-      "sizeBytes": 4474,
-      "sha256": "2bc5554e52733bfb2d5ecc099286dcedebbc669729659fdd52bfce2a58f8bcff"
+      "sizeBytes": 4687,
+      "sha256": "ec6aed79300ddd13accb2fb21ab16e4010451f2b80c82abce3f60eabe73b1b4d"
     },
     {
       "path": "scripts/test.mjs",
@@ -179,9 +179,14 @@
       "sha256": "646536de1a0864a782769e70f169ec85283acc53c621cc12b292be9c16aa7aa0"
     },
     {
+      "path": "tests/creator-upload.test.mjs",
+      "sizeBytes": 5331,
+      "sha256": "c6dfe3c83f16ed8babe7d6dd8ced064bc43c756fdc59a5331f87b3cd91400182"
+    },
+    {
       "path": "tests/creator.test.mjs",
-      "sizeBytes": 10217,
-      "sha256": "69d8962bfd2a161e9330473b277674bdad46ddc47bf2c9b82291903a6b8f459e"
+      "sizeBytes": 11279,
+      "sha256": "23c65c78c8d6105052edb54a6db5f35a312d2ff95dbece7a312bf7480069beea"
     },
     {
       "path": "tests/game-information.test.mjs",
@@ -224,14 +229,44 @@
       "sha256": "3ed1c59da5c323394c8deb422292871deb690bd4dfe13fe43213cfbbbfb35bfe"
     },
     {
+      "path": "tools/creator/ads.mjs",
+      "sizeBytes": 4516,
+      "sha256": "fe220a86d15916b33dd63482a08b3c1ab86421d20f0214995c1467055fe288f3"
+    },
+    {
+      "path": "tools/creator/artwork.mjs",
+      "sizeBytes": 2484,
+      "sha256": "1511d9f4e81e0e7360621ea3a156ee4d8aab72e5ac660f588b48645f6a095189"
+    },
+    {
+      "path": "tools/creator/bundle.mjs",
+      "sizeBytes": 8262,
+      "sha256": "1c95a34df1d1999ea7dae6da36a52a0c2c75005138e5b022ead9116764e9d57e"
+    },
+    {
       "path": "tools/creator/client.mjs",
-      "sizeBytes": 2410,
-      "sha256": "cca4547b8b78e4760d0f537a155fee19b9cb97d9a9b313ac2e030a2b6c3a0d09"
+      "sizeBytes": 2616,
+      "sha256": "c905b8d3ab5db91dbd15c8848834dab1ea4de2217eeb189eb87d00195bee12b2"
     },
     {
       "path": "tools/creator/config.mjs",
       "sizeBytes": 5770,
       "sha256": "027b601b0d8e24d2152fa31129b4589ddeb0e68f21ef8ae2a4c299aaf00ebb3c"
+    },
+    {
+      "path": "tools/creator/downloads.mjs",
+      "sizeBytes": 6648,
+      "sha256": "27340cd7d74582f56fe5d2b4d7b10941a11c3901b9ea5ec73b276586a5d96be1"
+    },
+    {
+      "path": "tools/creator/transfer.mjs",
+      "sizeBytes": 3024,
+      "sha256": "caadff42fb6be2757a5998250111a2d8b4261013f7354754efa87a2f4f721981"
+    },
+    {
+      "path": "tools/creator/uploads.mjs",
+      "sizeBytes": 9886,
+      "sha256": "6df3642fdaa6f5c580f9027a7cd6eb1705d367d795af80bd3e5b322b5f1502c2"
     },
     {
       "path": "tools/game-information.mjs",
@@ -255,8 +290,8 @@
     },
     {
       "path": "tools/troy.mjs",
-      "sizeBytes": 8460,
-      "sha256": "569d3122b318a8b71055f17b8d69b8fbfd5e8a48e1f1cd30ddddbd1e1e01c39c"
+      "sizeBytes": 22126,
+      "sha256": "51c847e1f9cd415e501cf742f4b2d1bf5b21ab31a9c6d3d46b2cc40ab9350b3b"
     }
   ]
 }

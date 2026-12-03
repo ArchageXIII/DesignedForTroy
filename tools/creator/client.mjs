@@ -23,7 +23,9 @@ export class CreatorClient {
     if (!response.ok) {
       const code = typeof result.error?.code === "string" ? result.error.code : "unavailable";
       const message = typeof result.error?.message === "string" ? result.error.message.slice(0, 2000) : "The operation could not be completed.";
-      throw new CreatorError(code, message, code === "unauthenticated" ? 3 : code === "permission-denied" ? 4 : 1);
+      const reason = result.error?.reason;
+      const details = ["ai_admin_shutdown", "ai_control_unavailable", "voice_local_unavailable", "planner_refusal"].includes(reason) ? { reason } : null;
+      throw new CreatorError(code, message, code === "unauthenticated" ? 3 : code === "permission-denied" ? 4 : 1, details);
     }
     return result.data;
   }

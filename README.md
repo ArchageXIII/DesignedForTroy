@@ -63,7 +63,7 @@ standalone fallback. Opening `index.html` with `file://` is unsupported.
 | [Engines](engines.md) | Maintained wrappers for compiled HTML5 engines |
 | [Offline development](offline-dev.md) | Local harness and proof limits |
 | [Testing](testing.md) | Local, upload and real-device acceptance |
-| [Creator API and CLI](creator-api.md) | Terminal authentication and owner inspection |
+| [Creator API and CLI](creator-api.md) | Manage profiles, game uploads, releases, playable ads and remixes from a terminal |
 | [Updates](UPDATING.md) | Provenance, snapshots and reproducible releases |
 | [Agent instructions](AGENTS.md) | Implementation and delivery requirements |
 

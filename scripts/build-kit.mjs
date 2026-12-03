@@ -18,6 +18,10 @@ export const payloadFiles = [
   "tests/containment.test.mjs",
   "creator-api.md", "creator-openapi.json", "tools/troy.mjs",
   "tools/creator/config.mjs", "tools/creator/client.mjs", "tests/creator.test.mjs",
+  "tools/creator/bundle.mjs", "tools/creator/uploads.mjs", "tools/creator/transfer.mjs",
+  "tools/creator/downloads.mjs",
+  "tools/creator/ads.mjs", "tools/creator/artwork.mjs",
+  "tests/creator-upload.test.mjs",
 ].sort();
 export const sha256 = data => createHash("sha256").update(data).digest("hex");
 export function crc32(data) {

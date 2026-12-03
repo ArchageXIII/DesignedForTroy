@@ -15,7 +15,9 @@ test("public OpenAPI operations and schema references remain explicit", async ()
   const contract = JSON.parse(await readFile(new URL("../creator-openapi.json", import.meta.url)));
   assert.equal(contract.openapi, "3.1.0");
   const operations = Object.values(contract.paths).flatMap(item => Object.values(item));
-  assert.equal(new Set(operations.map(op => op.operationId)).size, 17);
+  assert.equal(new Set(operations.map(op => op.operationId)).size, operations.length);
+  assert.equal(contract.paths["/profile"].get.operationId, "getCreatorProfile");
+  assert.equal(contract.paths["/tags"].get.operationId, "listDiscoveryTags");
   for (const operation of operations) {
     const schema = operation.responses["200"].content["application/json"].schema;
     assert(contract.components.schemas[schema.properties.data.$ref.split("/").at(-1)]);
@@ -68,9 +70,12 @@ test("CLI login, JSON output, reads and revocation work without npm or exposed c
     else if (route === "/auth/device/poll") data = { state: "authorized", ...fixture };
     else {
       assert.equal(req.headers.authorization, `Bearer ${token}`); calls++;
-      if (route === "/me") data = { uid: "owner", sessionId, capabilities: { upload: true } };
+      if (route === "/me") data = { uid: "owner", sessionId, capabilities: { upload: true },
+        operationAccess: { updateCreatorProfile: { eligible: false, missingRoleSets: [["self_publish"]] } } };
       else if (route === `/auth/sessions/${sessionId}` && req.method === "DELETE") { revoked = true; data = { revoked }; }
       else if (route === "/sources") data = { items: [{ sourceId: "game" }], nextCursor: null };
+      else if (route === "/profile" && req.method === "GET") data = { uid: "owner", profileSlug: "studio" };
+      else if (route === "/tags" && req.method === "GET") data = { items: [{ slug: "arcade" }], nextCursor: null };
       else { res.statusCode = 404; data = {}; }
     }
     res.setHeader("Content-Type", "application/json"); res.end(JSON.stringify({ apiVersion: "v1", data }));
@@ -84,11 +89,18 @@ test("CLI login, JSON output, reads and revocation work without npm or exposed c
   assert(login.stderr.includes("0123456789ABCDEF")); assert(![login.stdout, login.stderr].some(value => value.includes(token) || value.includes("d".repeat(43))));
   const stored = new ConfigStore(environment({ emulator: true, apiUrl: base }), config);
   assert.equal(JSON.parse(await readFile(stored.file)).token, token);
+  const account = await cli(["account", "get", ...flags], config);
+  assert.deepEqual(JSON.parse(account.stdout).data.operationAccess.updateCreatorProfile.missingRoleSets, [["self_publish"]]);
   const listed = await cli(["sources", "list", ...flags], config);
   assert.equal(listed.code, 0, listed.stdout + listed.stderr);
   assert.equal(JSON.parse(listed.stdout).data.items[0].sourceId, "game");
+  const profile = await cli(["profile", "get", ...flags], config);
+  assert.equal(profile.code, 0, profile.stdout + profile.stderr);
+  assert.equal(JSON.parse(profile.stdout).data.profileSlug, "studio");
+  const tags = await cli(["tags", "list", "--limit", "1", ...flags], config);
+  assert.deepEqual(JSON.parse(tags.stdout).data.items, [{ slug: "arcade" }]);
   assert.equal((await cli(["auth", "logout", ...flags], config)).code, 0);
-  assert.equal(revoked, true); assert.equal(await stored.read(), null); assert.equal(calls, 5);
+  assert.equal(revoked, true); assert.equal(await stored.read(), null); assert.equal(calls, 10);
   assert.equal((await cli(["auth", "status", ...flags], config)).code, 3);
 });
 test("client refuses redirects and detects account mismatch without leaking credentials", async t => {
