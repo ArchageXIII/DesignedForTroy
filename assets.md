@@ -2,10 +2,9 @@
 
 **Required:** Every game developed for TROY must integrate the TROY Game API and implement working lifecycle handling: pause/resume, input cleanup, and gesture-gated audio. Games with meaningful progress or preferences must implement API storage. Capture integration is recommended. This applies to humans and agents, starters, engine adapters, new games, replacements, and remixes. Existing published games remain compatible until replacement.
 
-A TROY game is a browser-ready static folder with an `index.html` entry file.
-Upload compiled browser output, not source files that still require a development
-server. Use `./relative-paths` for game-owned files. The only TROY-owned
-root-relative game import is `/shared/troy-game-api-v1.js`.
+Upload a browser-ready static folder with an `index.html` entry. Compile projects
+that need a development server first. Use relative paths for game files and
+`/shared/troy-game-api-v1.js` for the host API.
 
 ## Accepted file types
 
@@ -17,25 +16,18 @@ root-relative game import is `/shared/troy-game-api-v1.js`.
 | Audio and video | `.m4a`, `.mp3`, `.mp4`, `.ogg`, `.wav`, `.webm` |
 | Fonts | `.otf`, `.ttf`, `.woff`, `.woff2` |
 
-Extensionless files are accepted for compatibility and served as
-`application/octet-stream`. Give startup-critical files an explicit supported
-extension. Files outside this policy are skipped by the uploader and cannot be
-published as part of a new bundle.
+Extensionless files use `application/octet-stream`. Give startup files a supported
+extension. The uploader skips unsupported files.
 
-Each individual file must be smaller than 50 MiB. TROY does not currently set
-a hard total-bundle limit, but bundles over 100 MiB or 500 files receive a
-warning because upload, publication, first play, and remix inspection can take
-materially longer. Prefer loading large audio, video, and 3D assets only when
-the current screen or level needs them.
+Each file must be smaller than 50 MiB. Folders have no hard total size limit.
+Uploads over 100 MiB or 500 files trigger a warning. Load large audio, video and
+3D assets when the current screen or level needs them.
 
 ## ZIP uploads
 
-The upload workspace accepts one `.zip` archive as an alternative to selecting
-loose files or a folder. ZIP is a transport format only: after upload, TROY
-validates and expands the accepted contents into the same versioned bundle used
-by every other upload path. When a loose selection contains 200 or more files,
-the workspace suggests ZIP because one transfer is usually faster, but the
-developer can continue with the loose files.
+Upload one `.zip`, a folder or loose files. TROY validates and expands ZIPs into
+the same versioned bundle. At 200 or more loose files, the workspace suggests
+a ZIP for faster transfer. You can continue with the loose files.
 
 ZIP archives must be smaller than 250 MiB and may contain at most 10,000 total
 entries, 5,000 accepted game files, and 1 GiB of expanded file data. The normal
@@ -43,11 +35,9 @@ entries, 5,000 accepted game files, and 1 GiB of expanded file data. The normal
 or duplicate paths, paths over 512 UTF-8 bytes, and oversized manifests are
 rejected. Unsupported files are skipped as they are for folder uploads.
 
-Archive tools often add one or more wrapper folders. TROY repeatedly removes a
-shared leading folder while every file is still below it, so an archive shaped
-like `download/empty/my-game/index.html` is staged with `index.html` at the
-bundle root. Normalization stops as soon as files occupy the current root or
-the contents branch into different root folders.
+TROY strips shared wrapper folders. For example, `download/empty/my-game/index.html`
+becomes `index.html` at the bundle root. Stripping stops at the first file or
+branch in the directory tree.
 
 The machine-readable policy, including the MIME type for every extension, is
 [`bundle-policy.json`](bundle-policy.json).
