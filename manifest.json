@@ -135,8 +135,8 @@
     },
     {
       "path": "overview.md",
-      "sizeBytes": 10579,
-      "sha256": "d38e9d399a894a6011120626995536559493a555f5491f411cfedbb33286a5f3"
+      "sizeBytes": 9550,
+      "sha256": "bb00b7ec5f1fd79fed85795ab36eb356d51976f0da19d431a9a3c3c7b4466ad8"
     },
     {
       "path": "package.json",
