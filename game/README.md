@@ -1,5 +1,9 @@
 # TROY Game API v1 starter
 
+The starter declares phone, tablet and desktop in `troy-game.json`. Try Add score
+by touch, by clicking, and with Tab and Enter. Switch harness presets and confirm
+the score survives. Declare the devices and describe the inputs your game supports.
+
 **Required:** Every game developed for TROY must integrate the TROY Game API and implement working lifecycle handling: pause/resume, input cleanup, and gesture-gated audio. Games with meaningful progress or preferences must implement API storage. Capture integration is recommended. This applies to humans and agents, starters, engine adapters, new games, replacements, and remixes. Existing published games remain compatible until replacement.
 
 This is the canonical runnable starter included in

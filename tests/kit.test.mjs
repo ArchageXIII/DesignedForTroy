@@ -121,6 +121,11 @@ async function assertEmbeddedContract(url, strict) {
     assert.equal(await head.text(), "");
     if (path.endsWith("/__troy/") || path.endsWith("/containment/")) {
       const html = await response.text();
+      if (path === "/__troy/") {
+        for (const preset of ["portrait", "landscape", "tablet-portrait", "tablet-landscape", "desktop"])
+          assert.ok(html.includes(`option value="${preset}"`));
+        assert.match(html, /Declared devices: phone, tablet, desktop/);
+      }
       assert.match(html, /<iframe[^>]*sandbox="allow-scripts allow-same-origin"[^>]*allow="accelerometer; gyroscope; fullscreen 'none'"/);
       assert.doesNotMatch(html, /allow-downloads|allow-popups|allow-top-navigation|allow-modals|allow-pointer-lock|allow-orientation-lock/);
       assert.equal(response.headers.get("content-security-policy"), null, "Do not sandbox the parent control page");
@@ -137,7 +142,8 @@ test("harness HTTP strict policy, MIME, CSP, traversal and standalone serving", 
   const folder = await mkdtemp(join(tmpdir(), "TROY HTTP test "));
   cleanup(context, folder);
   await mkdir(join(folder, "game")); await mkdir(join(folder, "tools"));
-  for (const path of ["tools/troy-dev.mjs", "tools/containment.html", "tools/troy-game-api-v1.js", "bundle-policy.json", "game/index.html", "game/game.js"]) {
+  for (const path of ["tools/troy-dev.mjs", "tools/game-information.mjs", "tools/containment.html", "tools/troy-game-api-v1.js",
+    "bundle-policy.json", "game-information-limits.json", "game/troy-game.json", "game/index.html", "game/game.js"]) {
     await copyFile(new URL(path, root), join(folder, path));
   }
   await writeFile(join(folder, "game", "denied.exe"), "denied");

@@ -14,6 +14,12 @@ and keep those details behind a small adapter.
 
 ## Integration boundary
 
+Bind actions to inputs the game declares. For phone and tablet targets, test a
+touch-only round from the title screen through restart. On desktop, test the
+documented mouse or keyboard path in the bounded iframe. Resize the engine's
+canvas and input coordinates together. Release the affected pointer on cancel
+or lost capture and clear all transient input on blur or lifecycle suspension.
+
 Disable generated fullscreen controls, auto-fullscreen startup hooks, pointer
 lock and orientation lock in the maintained wrapper/export settings. Keep the
 canvas inside the supplied viewport, resize responsively, and declare orientation

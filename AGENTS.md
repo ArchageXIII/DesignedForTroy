@@ -6,6 +6,8 @@ checkout only when the user explicitly asks.
 
 Ship a factual root `troy-game.json` for every game. Reassess its instructions
 and controls whenever you change gameplay, including during refinement.
+Declare tested device targets. Verify touch-only play on phone and tablet and
+the documented keyboard or mouse path in the bounded desktop player.
 Run `node tools/troy.mjs information validate GAME_FOLDER` on the final bundle.
 
 Every game developed for TROY must integrate the TROY Game API and implement

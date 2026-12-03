@@ -30,8 +30,8 @@
     },
     {
       "path": "AGENTS.md",
-      "sizeBytes": 4278,
-      "sha256": "f9e21e2e7f82d7a3e6cd3d325ef40ad3697eab54dd63ac947423124310b004a1"
+      "sizeBytes": 4425,
+      "sha256": "9b034f648a9d21b688c02dad2e98fc4c3c3c61eea3baef304582c687537f9d5f"
     },
     {
       "path": "LICENSE",
@@ -45,8 +45,8 @@
     },
     {
       "path": "README.md",
-      "sizeBytes": 5280,
-      "sha256": "26c5fb37c02f8f710cc0cef1c2fe1671e700b0c43e562c905f3de32d5d5c0043"
+      "sizeBytes": 5338,
+      "sha256": "6f35f16741878316cdb5f9478a048c9cc70e9fad13beb344053e9a1fbae230c2"
     },
     {
       "path": "UPDATING.md",
@@ -55,8 +55,8 @@
     },
     {
       "path": "assets.md",
-      "sizeBytes": 16205,
-      "sha256": "f6fba32b01467c069193f4d3697b761e6523fb59284efb4e6d4bd80d44dc1ff6"
+      "sizeBytes": 16868,
+      "sha256": "eb324b93b668f62981f5bab18c256d78880614d8c8a6b312487f367645eedb17"
     },
     {
       "path": "bundle-policy.json",
@@ -70,18 +70,18 @@
     },
     {
       "path": "creator-api.md",
-      "sizeBytes": 6851,
-      "sha256": "02c9f600aded12cd0bdb3124b1f0992df30382d7a975f18c8e862280013f75e1"
+      "sizeBytes": 8204,
+      "sha256": "514ab2d57b753850d6a19827914ff65eb8c43250ab246eb821f9661cc8509dbc"
     },
     {
       "path": "creator-openapi.json",
-      "sizeBytes": 50688,
-      "sha256": "dcb64ed784c4c1d54ce5453e7d090c28f56ef811c81669ee02c581ff3f33ab85"
+      "sizeBytes": 57111,
+      "sha256": "4d5d7d41f546dbb50aa72088ec9034278e8834374f6c4466f813388689722272"
     },
     {
       "path": "engines.md",
-      "sizeBytes": 15826,
-      "sha256": "23eb5ea25770ddd391ecf01e1a831ad28dce8b550674e99fcc7bfc3246e6a04d"
+      "sizeBytes": 16217,
+      "sha256": "2cf298e2b0614b5b50bf4e7acb0c728dc7e965eb5ccdc9f4707cabfebd197fcf"
     },
     {
       "path": "game-information-limits.json",
@@ -90,8 +90,8 @@
     },
     {
       "path": "game/README.md",
-      "sizeBytes": 7959,
-      "sha256": "f4963b1ae8ff986ba5e632141272d98aac5bb58b10306b379a6cf9be7e10b107"
+      "sizeBytes": 8208,
+      "sha256": "7efcbda970f9f09f5c625fab03f7226c69d2fac5d874b31d1214a3d7350b6abb"
     },
     {
       "path": "game/bonus-content.js",
@@ -120,8 +120,8 @@
     },
     {
       "path": "game/troy-game.json",
-      "sizeBytes": 521,
-      "sha256": "7b30828f164082274779296f60e91b07c2d661b9afa47ff2ea0d293f2cf6cb6c"
+      "sizeBytes": 575,
+      "sha256": "43e0aae2d71a44513fa6f6d2bebddf7b6dcccc9f0a0e033d5ef2ed443d135521"
     },
     {
       "path": "lifecycle.md",
@@ -135,8 +135,8 @@
     },
     {
       "path": "overview.md",
-      "sizeBytes": 10353,
-      "sha256": "d6d28581df0dbefec0fd6a47bc14307c04d19ff1bf7fe2446430d7037c150dc7"
+      "sizeBytes": 10579,
+      "sha256": "d38e9d399a894a6011120626995536559493a555f5491f411cfedbb33286a5f3"
     },
     {
       "path": "package.json",
@@ -170,8 +170,8 @@
     },
     {
       "path": "testing.md",
-      "sizeBytes": 18076,
-      "sha256": "6f12625965529891c36c45fe93205078f04bdedf646c203fc58d26736630823b"
+      "sizeBytes": 18227,
+      "sha256": "1345b5d0dcd05609b77fb7c7896fe09a529f868688917fab36895f3791fc19d5"
     },
     {
       "path": "tests/containment.test.mjs",
@@ -181,12 +181,12 @@
     {
       "path": "tests/creator.test.mjs",
       "sizeBytes": 10217,
-      "sha256": "39fedd8f6cc4155fb0695cc945c76e770ec64a84996c36c05b4d22e550487528"
+      "sha256": "69d8962bfd2a161e9330473b277674bdad46ddc47bf2c9b82291903a6b8f459e"
     },
     {
       "path": "tests/game-information.test.mjs",
-      "sizeBytes": 1079,
-      "sha256": "b683b595b31c325498cbbc9a13dc5149f20d931f5620451b9b8a7bc7b9330deb"
+      "sizeBytes": 1567,
+      "sha256": "10d2468b45e8aa16844ea8bf00385676c4f766676e3cfb95e82e730a2976d446"
     },
     {
       "path": "tests/integration-fixture.mjs",
@@ -195,13 +195,13 @@
     },
     {
       "path": "tests/kit.test.mjs",
-      "sizeBytes": 10247,
-      "sha256": "ce5549a65383e493b3b470b34a80140e5dce6d50a103ead80b48f6a554b70214"
+      "sizeBytes": 10619,
+      "sha256": "18110d5ae4e964586fefdf0d07e67e605d39dffa0de2c8e66fa00d9aef7bce04"
     },
     {
       "path": "tests/lifecycle-storage.test.mjs",
-      "sizeBytes": 11958,
-      "sha256": "6f3ac2404675bbf72a8fb23761135faec92492fb4cc35db561044f20044b04f9"
+      "sizeBytes": 12538,
+      "sha256": "bca3edbd0ef50b8301cb999d8c5d6bfb1e4bf2ab5349d1c3b0a9618b299e1b69"
     },
     {
       "path": "tests/loading.test.mjs",
@@ -235,13 +235,13 @@
     },
     {
       "path": "tools/game-information.mjs",
-      "sizeBytes": 2002,
-      "sha256": "7b45f2d76cdf8695ee3e32cce9e19a22c58741a32c3bc06e2a52f220f33db330"
+      "sizeBytes": 2942,
+      "sha256": "2cd7b6994e714f22c22e0e502428dca64f65bd44c9e71a74e4f736ca99715ccc"
     },
     {
       "path": "tools/troy-dev.mjs",
-      "sizeBytes": 39244,
-      "sha256": "a68f7ab022fa4c60daec265f0768d392890f254cd8aebb2901c3ccdfcaf21362"
+      "sizeBytes": 41017,
+      "sha256": "880bf47136f47221abb3ae3fc6556e47b286fa971432c36130ad3ca84b58c9e4"
     },
     {
       "path": "tools/troy-game-api-v1.js",
@@ -255,8 +255,8 @@
     },
     {
       "path": "tools/troy.mjs",
-      "sizeBytes": 7552,
-      "sha256": "1a9559276531c191f5c15b6fc1ad19f00e696be024b5a8f53dbea08e5a99ab93"
+      "sizeBytes": 8460,
+      "sha256": "569d3122b318a8b71055f17b8d69b8fbfd5e8a48e1f1cd30ddddbd1e1e01c39c"
     }
   ]
 }

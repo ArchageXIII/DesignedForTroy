@@ -5,6 +5,7 @@ import { createServer } from "node:http";
 import { readFile, realpath, stat } from "node:fs/promises";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { readGameInformation } from "./game-information.mjs";
 
 const minimumNodeMajor = 22;
 const defaultPort = 4173;
@@ -225,7 +226,11 @@ function injectDevelopmentDiagnostics(html) {
   return `${html.slice(0, insertionIndex)}${diagnosticScript}${html.slice(insertionIndex)}`;
 }
 
-function controlPage(gameId, strictUpload, gameMountPath) {
+function controlPage(gameId, strictUpload, gameMountPath, information) {
+  const escapeText = text => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  const targetDetails = information ? `<p>Declared devices: ${information.supportedDevices?.join(", ") ?? "Choose in the upload editor"}</p>
+    <dl>${Object.entries(information.controls).map(([name, value]) => `<dt>${name}</dt><dd>${escapeText(value)}</dd>`).join("")}</dl>`
+    : "<p>No valid game manifest to preview. Use the information validator to check this bundle.</p>";
   const safeGameId = JSON.stringify(gameId);
   const safeStrictUpload = JSON.stringify(strictUpload);
   const safeGamePath = JSON.stringify(
@@ -244,9 +249,13 @@ function controlPage(gameId, strictUpload, gameMountPath) {
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; background: #07111f; color: #e8f2ff; }
     main { display: grid; grid-template-columns: minmax(280px, 430px) minmax(260px, 1fr); gap: 18px; min-height: 100vh; padding: 18px; }
-    body.preview-landscape main { grid-template-columns: minmax(520px, 860px) minmax(260px, 1fr); }
+    body[data-viewport=landscape] main, body[data-viewport=tablet-portrait] main { grid-template-columns: minmax(0, 820px) minmax(260px, 1fr); }
+    body[data-viewport=tablet-landscape] main, body[data-viewport=desktop] main { grid-template-columns: minmax(0, 1fr) minmax(260px, 30%); }
     .phone { position: relative; align-self: start; height: min(880px, calc(100vh - 36px)); min-height: min(880px, calc(100vh - 36px)); overflow: hidden; border: 1px solid #2c4058; border-radius: 32px; background: #fff; box-shadow: 0 28px 80px #0008; }
-    body.preview-landscape .phone { height: min(430px, calc(100vh - 36px)); min-height: min(430px, calc(100vh - 36px)); border-radius: 26px; }
+    body[data-viewport=landscape] .phone { height: min(430px, 46vw); min-height: 0; border-radius: 26px; }
+    body[data-viewport^=tablet] .phone { height: auto; min-height: 0; aspect-ratio: 3 / 4; }
+    body[data-viewport=tablet-landscape] .phone { aspect-ratio: 4 / 3; }
+    body[data-viewport=desktop] .phone { width: calc(100% - 32px); margin-inline: 16px; max-width: calc(100% - 32px); min-width: min(180px, 80%); min-height: 160px; height: min(72vh, 760px); resize: both; border-radius: 16px; }
     iframe { width: 100%; height: 100%; min-height: inherit; border: 0; background: #fff; }
     aside { display: flex; min-width: 0; flex-direction: column; gap: 14px; }
     section { border: 1px solid #263c55; border-radius: 20px; background: #0d1b2ccc; padding: 16px; }
@@ -261,7 +270,7 @@ function controlPage(gameId, strictUpload, gameMountPath) {
     .status { display: flex; flex-wrap: wrap; gap: 8px; }
     .pill { border-radius: 999px; background: #17324e; padding: 6px 10px; color: #b9d9f7; font-size: 12px; }
     pre { flex: 1; min-height: 220px; max-height: 45vh; overflow: auto; margin: 0; white-space: pre-wrap; color: #b7cde4; font: 12px/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; }
-    @media (max-width: 760px) { main { grid-template-columns: 1fr; } .phone { min-height: 70vh; } }
+    @media (max-width: 760px) { body main, body[data-viewport] main { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
 <body>
@@ -284,13 +293,17 @@ function controlPage(gameId, strictUpload, gameMountPath) {
       <section>
         <h2>Player and lifecycle</h2>
         <label>
-          Preview orientation
+          Preview device and orientation
           <select id="preview-orientation">
-            <option value="portrait">Portrait</option>
-            <option value="landscape">Landscape</option>
+            <option value="portrait">Phone · Portrait</option>
+            <option value="landscape">Phone · Landscape</option>
+            <option value="tablet-portrait">Tablet · Portrait</option>
+            <option value="tablet-landscape">Tablet · Landscape</option>
+            <option value="desktop">Desktop · Resizable stage</option>
           </select>
           <small>Changes only the developer viewport; set the game's upload metadata separately.</small>
         </label>
+        ${targetDetails}
         <label>
           Fake player ID
           <span class="player-row">
@@ -389,8 +402,11 @@ function controlPage(gameId, strictUpload, gameMountPath) {
     }
 
     function applyPreviewOrientation() {
-      const orientation = previewOrientationNode.value === "landscape" ? "landscape" : "portrait";
-      document.body.classList.toggle("preview-landscape", orientation === "landscape");
+      const orientation = previewOrientationNode.value;
+      const stage = document.querySelector(".phone");
+      stage.style.width = "";
+      stage.style.height = "";
+      document.body.dataset.viewport = orientation;
       viewportModeNode.textContent = orientation + " viewport";
       window.requestAnimationFrame(() => {
         frame.contentWindow?.dispatchEvent(new Event("resize"));
@@ -921,8 +937,14 @@ const server = createServer(async (request, response) => {
 
     if (["/__troy", "/__troy/", "/__troy/containment/"].includes(requestUrl.pathname)) {
       const probe = requestUrl.pathname === "/__troy/containment/";
+      let information = null;
+      if (!probe) {
+        const manifest = await realpath(join(options.gameDirectory, "troy-game.json")).catch(() => null);
+        if (manifest && isInsideDirectory(options.gameDirectory, manifest))
+          information = await readGameInformation(options.gameDirectory).catch(() => null);
+      }
       const body = controlPage(probe ? "containment-probe" : options.gameId, options.strictUpload,
-        probe ? "/__troy/containment" : options.gameMountPath);
+        probe ? "/__troy/containment" : options.gameMountPath, information);
       response.writeHead(200, {
         "Cache-Control": "no-store",
         "Content-Type": "text/html; charset=utf-8",

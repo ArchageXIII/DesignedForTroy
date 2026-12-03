@@ -3,7 +3,7 @@
   "info": {
     "title": "TROY Creator API",
     "version": "1.0.0",
-    "description": "Authentication and owner inspection contract. Lifecycle mutation extensions are in development. Creator credentials never belong in games."
+    "description": "Terminal authentication, owned game inspection and editable version metadata."
   },
   "servers": [
     {
@@ -250,7 +250,8 @@
           "bytes",
           "updatedAt",
           "livePublication",
-          "availableActions"
+          "availableActions",
+          "revision"
         ],
         "properties": {
           "sourceId": {
@@ -449,6 +450,13 @@
                 "$ref": "#/components/schemas/Action"
               }
             }
+          },
+          "gameInformation": {
+            "$ref": "#/components/schemas/DraftGameInformation"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
           }
         }
       },
@@ -518,7 +526,8 @@
           "previewSource",
           "uploadedAt",
           "uploadSessionId",
-          "capture"
+          "capture",
+          "revision"
         ],
         "properties": {
           "versionId": {
@@ -628,15 +637,11 @@
             ]
           },
           "gameInformation": {
-            "description": "Version-bound player information when available.",
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/GameInformation"
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "$ref": "#/components/schemas/DraftGameInformation"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
           }
         }
       },
@@ -1270,6 +1275,172 @@
                 "maxLength": 1000
               }
             }
+          },
+          "supportedDevices": {
+            "$ref": "#/components/schemas/SupportedDevices"
+          }
+        }
+      },
+      "SupportedDevices": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 3,
+        "uniqueItems": true,
+        "items": {
+          "enum": [
+            "phone",
+            "tablet",
+            "desktop"
+          ]
+        }
+      },
+      "DraftGameInformation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schemaVersion",
+          "summary",
+          "howToPlay",
+          "controls"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": 1
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "howToPlay": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "controls": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "touch": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "keyboard": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "mouse": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              }
+            }
+          },
+          "supportedDevices": {
+            "$ref": "#/components/schemas/SupportedDevices"
+          }
+        }
+      },
+      "VersionMetadataPatch": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "editId",
+          "expectedRevision"
+        ],
+        "minProperties": 3,
+        "properties": {
+          "editId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,199}$"
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "orientation": {
+            "enum": [
+              "portrait",
+              "landscape",
+              "adaptive"
+            ]
+          },
+          "supportedDevices": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SupportedDevices"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "controls": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "touch": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "keyboard": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "mouse": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 1000
+              }
+            }
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "howToPlay": {
+            "type": "string",
+            "maxLength": 4000
+          }
+        }
+      },
+      "SavedVersionMetadata": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "versionId",
+          "revision",
+          "orientation",
+          "gameInformation"
+        ],
+        "properties": {
+          "versionId": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "orientation": {
+            "enum": [
+              "portrait",
+              "landscape",
+              "adaptive"
+            ]
+          },
+          "gameInformation": {
+            "$ref": "#/components/schemas/DraftGameInformation"
           }
         }
       }
@@ -2131,6 +2302,86 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sources/{sourceId}/versions/{versionId}/metadata": {
+      "patch": {
+        "operationId": "updateVersionMetadata",
+        "summary": "Edit the current owned bundle version",
+        "parameters": [
+          {
+            "name": "sourceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,199}$"
+            }
+          },
+          {
+            "name": "versionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,199}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Versioned public response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "apiVersion",
+                    "data"
+                  ],
+                  "properties": {
+                    "apiVersion": {
+                      "const": "v1"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/SavedVersionMetadata"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Safe API error (400/401/403/404/409/429/503/504)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VersionMetadataPatch"
+              },
+              "example": {
+                "editId": "desktop-edit-1",
+                "expectedRevision": 0,
+                "supportedDevices": [
+                  "desktop"
+                ],
+                "controls": {
+                  "keyboard": "Use the arrow keys to move."
                 }
               }
             }

@@ -1,5 +1,9 @@
 # TROY Game API v1 reference
 
+Declare Phone, Tablet and Desktop support in the version's game information.
+Use the ordinary iframe resize event to adapt gameplay. Test each declared
+device and its controls using the [device and input checks](testing.md).
+
 **Required:** Every game developed for TROY must integrate the TROY Game API and implement working lifecycle handling: pause/resume, input cleanup, and gesture-gated audio. Games with meaningful progress or preferences must implement API storage. Capture integration is recommended. This applies to humans and agents, starters, engine adapters, new games, replacements, and remixes. Existing published games remain compatible until replacement.
 
 The Game API gives uploaded and remixed games lifecycle signals and one

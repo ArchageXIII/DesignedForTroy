@@ -5,7 +5,7 @@ terminal. The **Game API** runs inside games and supplies lifecycle, storage and
 capture integration. Never put a Creator credential in a game, browser bundle,
 repository, harness configuration or MCP configuration.
 
-This checkout includes terminal authentication and owner inspection commands.
+This checkout includes terminal authentication, owner inspection and staged metadata edits.
 Lifecycle mutation commands are still being implemented. These commands require
 a TROY server with Creator API v1 enabled; a toolkit download does not activate
 server support. Public deployment is a separate release step.
@@ -77,7 +77,36 @@ current role/status blockers. Mutations must still recheck current state;
 inspection does not reserve an action. Historical upload access follows the
 source's current owner, not its historical quota-accounting owner.
 
-## Revoke access
+## Edit the current version
+
+Read the current version with `versions get` and copy its `revision` into
+`expectedRevision`. Save the fields you want to change in a local JSON file.
+
+```json
+{
+  "editId": "device-settings-1",
+  "expectedRevision": 0,
+  "supportedDevices": ["phone", "tablet", "desktop"],
+  "orientation": "adaptive",
+  "controls": { "touch": "Tap a tile.", "mouse": "Click a tile." }
+}
+```
+
+Run `node tools/troy.mjs versions update SOURCE_ID VERSION_ID --file metadata.json --json`.
+The command sends `PATCH /sources/{sourceId}/versions/{versionId}/metadata`.
+The response includes the saved listing, orientation and revision. Omitted fields
+and control descriptions retain their values. A null control removes that input.
+Set `supportedDevices` to null to clear the draft selection.
+Phone and tablet need touch instructions for publication. Desktop needs keyboard
+or mouse instructions. Orientation applies to phone and tablet play.
+
+Retry an interrupted request with the same file and edit ID. On a stale revision,
+read the version again, reconcile the changes and use a fresh edit ID. The owner
+needs current upload access and an editable bundle version. Staff-managed hosted
+games and remix projects use their web editors. Publish the staged version through
+the existing workflow to change the public game.
+
+## Revoke a terminal session
 
 ```sh
 node tools/troy.mjs auth sessions list --json

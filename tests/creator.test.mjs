@@ -15,7 +15,7 @@ test("public OpenAPI operations and schema references remain explicit", async ()
   const contract = JSON.parse(await readFile(new URL("../creator-openapi.json", import.meta.url)));
   assert.equal(contract.openapi, "3.1.0");
   const operations = Object.values(contract.paths).flatMap(item => Object.values(item));
-  assert.equal(new Set(operations.map(op => op.operationId)).size, 16);
+  assert.equal(new Set(operations.map(op => op.operationId)).size, 17);
   for (const operation of operations) {
     const schema = operation.responses["200"].content["application/json"].schema;
     assert(contract.components.schemas[schema.properties.data.$ref.split("/").at(-1)]);

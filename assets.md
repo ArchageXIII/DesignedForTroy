@@ -281,6 +281,17 @@ ceiling. See [remix eligibility](remixability.md).
 
 ## Player-facing game information
 
+Declare the devices you tested in the root manifest, for example
+`"supportedDevices": ["phone", "tablet", "desktop"]`. One bundle can support
+any combination. Phone and tablet players need to complete the game using touch
+alone, including menus, restart and pause. Desktop players need a complete
+keyboard or mouse path. Describe the actual inputs under `controls`.
+
+On touch devices the upload editor's Portrait, Landscape or Either choice sets
+the play orientation. On desktop a declared game resizes inside TROY's stage.
+Measure the iframe viewport, keep hit targets aligned after resizing and leave
+fullscreen, navigation and the surrounding layout to TROY.
+
 Ship a root `troy-game.json` with schemaVersion 1, a factual summary, howToPlay
 and at least one supported touch, keyboard or mouse control. Publish the saved
 version copy. Read the [contract and editing rules](game/README.md#player-facing-game-information)

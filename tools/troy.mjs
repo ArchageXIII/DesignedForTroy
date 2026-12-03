@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { parseArgs } from "node:util";
 import { hostname } from "node:os";
+import { open } from "node:fs/promises";
 import { readGameInformation } from "./game-information.mjs";
 import { setTimeout as sleep } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
@@ -16,6 +17,7 @@ const usage = `TROY Creator CLI (Node 22+)
   node tools/troy.mjs account get | account quota
   node tools/troy.mjs sources list | sources get SOURCE_ID
   node tools/troy.mjs versions list SOURCE_ID | versions get SOURCE_ID VERSION_ID
+  node tools/troy.mjs versions update SOURCE_ID VERSION_ID --file metadata.json
   node tools/troy.mjs games list | games get GAME_ID
   node tools/troy.mjs uploads list --source SOURCE_ID | uploads get SESSION_ID
   node tools/troy.mjs publications list | publications get REQUEST_ID
@@ -30,12 +32,12 @@ export async function run(argv, { output = value => console.log(value), progress
   const { values, positionals: words } = parseArgs({ args: argv, allowPositionals: true, options: {
     json: { type: "boolean" }, help: { type: "boolean", short: "h" }, emulator: { type: "boolean" },
     "api-url": { type: "string" }, label: { type: "string" }, wait: { type: "string" },
-    cursor: { type: "string" }, limit: { type: "string" }, source: { type: "string" },
+    cursor: { type: "string" }, limit: { type: "string" }, source: { type: "string" }, file: { type: "string" },
   } });
   const emit = data => output(values.json ? JSON.stringify({ apiVersion: "v1", data }) : typeof data === "string" ? data : JSON.stringify(data, null, 2));
   if (values.help || words.length === 0) { output(usage); return; }
   if (words[0] === "information" && words[1] === "validate" && words.length === 3) {
-    emit(await readGameInformation(words[2]));
+    emit(await readGameInformation(words[2], { checkControls: true }));
     return;
   }
   const env = environment({ emulator: values.emulator, apiUrl: values["api-url"] });
@@ -94,6 +96,21 @@ export async function run(argv, { output = value => console.log(value), progress
   if (values.limit) query.set("limit", values.limit); if (values.cursor) query.set("cursor", values.cursor);
   if (words[0] === "versions") {
     const route = `/sources/${safeId(words[2])}/versions`;
+    if (words[1] === "update") {
+      if (words.length !== 4 || !values.file) throw new CreatorError("usage", "Supply a source, version and --file metadata.json.", 2);
+      const version = safeId(words[3]);
+      let body;
+      try {
+        const file = await open(values.file, "r");
+        try {
+          const stat = await file.stat();
+          if (!stat.isFile() || stat.size > 65536) throw new Error();
+          body = JSON.parse(await file.readFile("utf8"));
+        } finally { await file.close(); }
+      } catch { throw new CreatorError("usage", "Supply a readable JSON file of at most 64 KiB.", 2); }
+      emit(await client.request(route + "/" + version + "/metadata", { method: "PATCH", body }));
+      return;
+    }
     if (words[1] === "list" && words.length === 3) { emit(await client.request(`${route}?${query}`)); return; }
     if (words[1] === "get" && words.length === 4) { emit(await client.request(`${route}/${safeId(words[3])}`)); return; }
   }

@@ -7,6 +7,19 @@ const events = run => run.messages.filter(message => message.kind === "lifecycle
 const saves = run => run.messages.filter(message => message.kind === "storage-request" && message.operation === "save");
 const text = (run, id) => run.gameDocument.querySelector(`#${id}`).textContent;
 
+test("switching device presets retains the embedded game and its running session", async () => {
+  const run = await fixture();
+  const selector = run.hostDocument.querySelector("#preview-orientation");
+  const frame = run.hostDocument.querySelector("#game");
+  const original = frame.contentWindow;
+  for (const preset of ["tablet-portrait", "tablet-landscape", "desktop", "portrait", "landscape"]) {
+    selector.value = preset;
+    selector.onchange();
+    assert.equal(run.hostDocument.body.dataset.viewport, preset);
+    assert.equal(frame.contentWindow, original);
+  }
+});
+
 test("pointer release/cancellation preserves held keys; key release preserves other pointers; inactive clears all", async () => {
   const run = await fixture();
   await run.tick(250);
